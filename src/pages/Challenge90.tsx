@@ -333,11 +333,11 @@ export function Challenge90() {
     <main className="bg-background text-foreground">
       {/* ─── 1. FULL-BLEED CINEMATIC HERO (exact above-the-fold fit) ─── */}
       <section className="relative isolate flex min-h-[calc(100svh-3.5rem)] flex-col justify-between overflow-hidden bg-neutral-950 text-white sm:min-h-[calc(100svh-4rem)]">
-        <div className="absolute inset-0 -z-10 [&_img]:editorial-img [&_img]:size-full [&_img]:object-cover [&_img]:object-center">
-          <Img src="/images/moodboard/mood-pushup.jpg" alt="90 Tage Challenge — LifePlus Sportgruppe mit Michél" priority />
+        <div className="absolute inset-0 -z-10 [&_img]:hero-img [&_img]:size-full [&_img]:object-cover [&_img]:object-center">
+          <Img src="/images/moodboard/mood-pushup@2x.jpg" alt="90 Tage Challenge — Michél Meier" priority max />
         </div>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/92 via-black/75 to-black/40" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-transparent to-black/35" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/82 via-black/45 to-black/10" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
 
         <div className="container-page flex flex-1 flex-col justify-center py-8 sm:py-12">
           <div className="max-w-3xl">

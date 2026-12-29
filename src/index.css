@@ -149,7 +149,12 @@
   }
   /* Unified editorial color-grading so all campaign & stock photography looks shot together */
   .editorial-img {
-    filter: contrast(1.06) saturate(0.88) brightness(0.96);
+    filter: contrast(1.06) saturate(0.92) brightness(0.98);
+  }
+  /* Max-clarity cinematic hero rendering */
+  .hero-img {
+    filter: contrast(1.08) saturate(1.05) brightness(1.02);
+    image-rendering: -webkit-optimize-contrast;
   }
   /* Image overlay for photo cards – keeps text readable in both themes */
   .photo-veil {
