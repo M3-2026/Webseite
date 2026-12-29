@@ -1,18 +1,44 @@
-import { useLayoutEffect, useState, useCallback, useEffect } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
+import { Menu, Moon, Sun, ArrowRight } from 'lucide-react'
+import type { ReactNode } from 'react'
+
+const IconPaths = {
+  Instagram:
+    'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z',
+  Facebook:
+    'M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z',
+  Youtube:
+    'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z',
+}
+const brandIcon = (d: string) =>
+  function BrandIcon({ className }: { className?: string }) {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+        <path d={d} />
+      </svg>
+    )
+  }
+const Instagram = brandIcon(IconPaths.Instagram)
+const Facebook = brandIcon(IconPaths.Facebook)
+const Youtube = brandIcon(IconPaths.Youtube)
 import { BrandMark } from './BrandMark'
 import { contact } from '../content'
 import { useUi } from '../copy'
+import { useTheme } from '../theme'
+import { useLocale } from '../locale'
+import { Button } from '@/components/ui/button'
+import { Separator } from '@/components/ui/separator'
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
+import { cn } from '@/lib/utils'
+import { pillarMeta, type Pillar } from './site/primitives'
 
 function scrollToPageStart() {
   window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
-  document.documentElement.scrollTop = 0
-  document.body.scrollTop = 0
 }
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
-
   useLayoutEffect(() => {
     if (hash) {
       const target = document.getElementById(decodeURIComponent(hash.slice(1)))
@@ -21,232 +47,248 @@ function ScrollToTop() {
         return
       }
     }
-
     const main = document.querySelector('main')
     if (main instanceof HTMLElement) {
       if (!main.hasAttribute('tabindex')) main.tabIndex = -1
       main.focus({ preventScroll: true })
     }
-
     scrollToPageStart()
-    const frame = window.requestAnimationFrame(() => scrollToPageStart())
-    return () => window.cancelAnimationFrame(frame)
   }, [pathname, hash])
-
   return null
 }
 
-/* ─── Menu Data ─── */
-interface MenuItem {
-  label: string
-  to: string
-}
-interface MenuCategory {
-  title: string
-  items: MenuItem[]
-}
-
-const menuCategories: MenuCategory[] = [
-  {
-    title: 'System',
-    items: [
-      { label: 'Startseite', to: '/' },
-    ],
-  },
-  {
-    title: 'Säulen',
-    items: [
-      { label: 'M¹ Food – Metabolismus', to: '/metabolism' },
-      { label: 'M² Move – Biomechanik', to: '/biomechanics' },
-      { label: 'M³ Repeat – Mindset', to: '/mental' },
-    ],
-  },
-  {
-    title: 'Services',
-    items: [
-      { label: 'Booking', to: '/buchen' },
-      { label: 'Über Michel', to: '/ueber-mich' },
-      { label: 'Kontakt', to: '/kontakt' },
-      { label: 'Blog', to: '/blog' },
-    ],
-  },
-  {
-    title: 'Rechtliches',
-    items: [
-      { label: 'Impressum', to: '/impressum' },
-      { label: 'Datenschutz', to: '/datenschutz' },
-    ],
-  },
+const pillars: { key: Pillar; de: string; en: string }[] = [
+  { key: 'm1', de: 'Metabolismus', en: 'Metabolism' },
+  { key: 'm2', de: 'Biomechanik', en: 'Biomechanics' },
+  { key: 'm3', de: 'Mindset', en: 'Mindset' },
 ]
 
-/* ─── Burger Menu Component ─── */
-function BurgerMenu() {
-  const [open, setOpen] = useState(false)
-  const location = useLocation()
+function useNav() {
+  const { lang } = useLocale()
+  const isEn = lang === 'en'
+  return {
+    isEn,
+    services: [
+      { label: isEn ? '90-Day Challenge' : '90-Tage Challenge', to: '/90-tage-challenge' },
+      { label: isEn ? 'About Michél' : 'Über Michél', to: '/ueber-mich' },
+      { label: 'Blog', to: '/blog' },
+      { label: isEn ? 'Contact' : 'Kontakt', to: '/kontakt' },
+    ],
+  }
+}
 
-  const toggle = useCallback(() => {
-    setOpen((prev) => !prev)
-  }, [])
-
-  const close = useCallback(() => {
-    setOpen(false)
-  }, [])
-
-  // Close on route change
-  useEffect(() => {
-    setOpen(false)
-  }, [location.pathname])
-
-  // Lock body scroll when open
-  useEffect(() => {
-    if (open) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
-    }
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [open])
-
-  // Close on Escape
-  useEffect(() => {
-    if (!open) return
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close()
-    }
-    window.addEventListener('keydown', handleKey)
-    return () => window.removeEventListener('keydown', handleKey)
-  }, [open, close])
-
+function ThemeToggle() {
+  const { theme, setMode } = useTheme()
+  const night = theme === 'night'
   return (
-    <>
-      <button
-        type="button"
-        className={`nav-burger${open ? ' nav-burger--open' : ''}`}
-        onClick={toggle}
-        aria-expanded={open}
-        aria-controls="nav-drawer"
-        aria-label={open ? 'Menü schließen' : 'Menü öffnen'}
-      >
-        <span className="nav-burger-line" />
-        <span className="nav-burger-line" />
-        <span className="nav-burger-line" />
-      </button>
+    <Button
+      variant="ghost"
+      size="icon"
+      aria-label={night ? 'Tagmodus' : 'Nachtmodus'}
+      onClick={() => setMode(night ? 'day' : 'night')}
+    >
+      {night ? <Sun className="size-5" /> : <Moon className="size-5" />}
+    </Button>
+  )
+}
 
-      {/* Backdrop */}
-      <div
-        className={`nav-backdrop${open ? ' nav-backdrop--visible' : ''}`}
-        onClick={close}
-        aria-hidden="true"
-      />
+function LangToggle() {
+  const { lang, setLang } = useLocale()
+  return (
+    <Button variant="ghost" size="sm" className="font-bold" onClick={() => setLang(lang === 'de' ? 'en' : 'de')}>
+      {lang === 'de' ? 'EN' : 'DE'}
+    </Button>
+  )
+}
 
-      {/* Off-Canvas Drawer */}
-      <nav
-        id="nav-drawer"
-        className={`nav-drawer${open ? ' nav-drawer--open' : ''}`}
-        aria-label="Hauptnavigation"
-      >
-        <div className="nav-drawer-inner">
-          {menuCategories.map((cat) => (
-            <div className="nav-drawer-group" key={cat.title}>
-              <span className="nav-drawer-cat">{cat.title}</span>
-              <ul className="nav-drawer-list">
-                {cat.items.map((item) => (
-                  <li key={item.to}>
-                    <Link
-                      to={item.to}
-                      className={`nav-drawer-link${location.pathname === item.to ? ' nav-drawer-link--active' : ''}`}
-                      onClick={close}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+function NavDrawer() {
+  const [open, setOpen] = useState(false)
+  const t = useUi()
+  const { isEn, services } = useNav()
+  return (
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger asChild>
+        <Button variant="ghost" size="icon" className="rounded-none" aria-label={isEn ? 'Open menu' : 'Menü öffnen'}>
+          <Menu className="size-5" />
+        </Button>
+      </SheetTrigger>
+      <SheetContent side="left" className="w-[88vw] max-w-sm gap-0 rounded-none p-0">
+        <SheetHeader className="border-b p-5">
+          <SheetTitle asChild>
+            <Link to="/" onClick={() => setOpen(false)} className="text-2xl">
+              <BrandMark />
+            </Link>
+          </SheetTitle>
+        </SheetHeader>
+        <nav className="flex flex-1 flex-col gap-7 overflow-y-auto p-6" aria-label="Hauptnavigation">
+          <div className="flex flex-col gap-2">
+            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+              {isEn ? 'Pillars' : 'Säulen'}
+            </span>
+            {pillars.map((p) => {
+              const m = pillarMeta[p.key]
+              return (
+                <Link
+                  key={p.key}
+                  to={m.to}
+                  onClick={() => setOpen(false)}
+                  className="flex items-center gap-3 border p-3 transition-colors hover:border-foreground/40 hover:bg-muted/50"
+                >
+                  <span className={cn('grid size-9 place-items-center text-xs font-extrabold text-white', m.bg)}>{m.sup}</span>
+                  <span className="flex flex-col">
+                    <span className="text-sm font-extrabold tracking-tight">{m.name}</span>
+                    <span className="text-xs text-muted-foreground">{isEn ? p.en : p.de}</span>
+                  </span>
+                </Link>
+              )
+            })}
+          </div>
+          <div className="flex flex-col gap-1 border-t pt-5">
+            <span className="mb-1 text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+              {isEn ? 'Navigation' : 'Navigation'}
+            </span>
+            <Link to="/" onClick={() => setOpen(false)} className="px-2 py-2 text-sm font-bold uppercase tracking-[0.12em] hover:text-primary">
+              {isEn ? 'Home' : 'Startseite'}
+            </Link>
+            {services.map((s) => (
+              <Link
+                key={s.to}
+                to={s.to}
+                onClick={() => setOpen(false)}
+                className="px-2 py-2 text-sm font-bold uppercase tracking-[0.12em] hover:text-primary"
+              >
+                {s.label}
+              </Link>
+            ))}
+            <Link to="/buchen" onClick={() => setOpen(false)} className="px-2 py-2 text-sm font-bold uppercase tracking-[0.12em] hover:text-primary">
+              {t.bookMichel}
+            </Link>
+          </div>
+          <Button
+            asChild
+            size="lg"
+            className="mt-auto h-12 rounded-none bg-foreground text-xs font-extrabold uppercase tracking-[0.16em] text-background hover:bg-primary hover:text-black"
+          >
+            <Link to="/90-tage-challenge" onClick={() => setOpen(false)}>
+              {isEn ? '90-Day Challenge · Jan 4' : '90-Tage Challenge · 4. Jan'} <ArrowRight className="ml-2 size-4" />
+            </Link>
+          </Button>
+        </nav>
+      </SheetContent>
+    </Sheet>
+  )
+}
+
+function Header() {
+  const { isEn } = useNav()
+  return (
+    <header className="sticky top-0 z-50 border-b bg-background/85 backdrop-blur-xl supports-[backdrop-filter]:bg-background/75">
+      <div className="container-page flex h-14 items-center justify-between gap-2 sm:h-16">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <NavDrawer />
+          <Link to="/" aria-label="M³ Performance" className="text-xl sm:text-2xl">
+            <BrandMark />
+          </Link>
         </div>
-      </nav>
-    </>
+
+        <div className="flex items-center gap-0.5 sm:gap-1">
+          <LangToggle />
+          <ThemeToggle />
+          <Button
+            asChild
+            className="ml-1 h-9 rounded-none bg-foreground px-3 text-[11px] font-extrabold uppercase tracking-[0.14em] text-background hover:bg-primary hover:text-black sm:ml-2 sm:px-5 sm:text-xs sm:tracking-[0.16em]"
+          >
+            <Link to="/90-tage-challenge">
+              <span className="sm:hidden">{isEn ? '90 Days' : '90 Tage'}</span>
+              <span className="hidden sm:inline">{isEn ? '90 Days · Jan 4' : '90 Tage · 4. Jan'}</span>
+              <ArrowRight className="ml-1 size-3.5" />
+            </Link>
+          </Button>
+        </div>
+      </div>
+    </header>
+  )
+}
+
+function Footer() {
+  const t = useUi()
+  const { isEn, services } = useNav()
+  const social = [
+    { href: contact.instagram, label: 'Instagram', Icon: Instagram },
+    { href: contact.facebook, label: 'Facebook', Icon: Facebook },
+    { href: contact.youtube, label: 'YouTube', Icon: Youtube },
+  ]
+  return (
+    <footer className="border-t bg-muted/40">
+      <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="flex flex-col gap-3">
+          <Link to="/" className="text-3xl" aria-label="M³ Performance">
+            <BrandMark />
+          </Link>
+          <p className="max-w-xs text-sm text-muted-foreground">
+            {isEn ? 'Performance through health.' : 'Leistung beginnt mit Gesundheit.'}
+          </p>
+          <div className="flex gap-1">
+            {social.map(({ href, label, Icon }) => (
+              <Button key={label} asChild variant="ghost" size="icon" aria-label={label}>
+                <a href={href} target="_blank" rel="noreferrer">
+                  <Icon className="size-5" />
+                </a>
+              </Button>
+            ))}
+          </div>
+        </div>
+        <FooterCol title={isEn ? 'Pillars' : 'Säulen'}>
+          {pillars.map((p) => (
+            <FooterLink key={p.key} to={pillarMeta[p.key].to}>
+              <span className={pillarMeta[p.key].text}>{pillarMeta[p.key].sup}</span> {pillarMeta[p.key].name}
+            </FooterLink>
+          ))}
+        </FooterCol>
+        <FooterCol title="Services">
+          <FooterLink to="/buchen">{t.bookMichel}</FooterLink>
+          {services.map((s) => (
+            <FooterLink key={s.to} to={s.to}>{s.label}</FooterLink>
+          ))}
+        </FooterCol>
+        <FooterCol title={isEn ? 'Legal' : 'Rechtliches'}>
+          <FooterLink to="/impressum">{t.imprint}</FooterLink>
+          <FooterLink to="/datenschutz">{t.privacy}</FooterLink>
+          <FooterLink to="/sitemap">Sitemap</FooterLink>
+        </FooterCol>
+      </div>
+      <Separator />
+      <div className="container-page py-6 text-xs text-muted-foreground">© {new Date().getFullYear()} M³ Performance · Michél Meier</div>
+    </footer>
+  )
+}
+
+function FooterCol({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <span className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">{title}</span>
+      {children}
+    </div>
+  )
+}
+
+function FooterLink({ to, children }: { to: string; children: ReactNode }) {
+  return (
+    <Link to={to} onClick={scrollToPageStart} className="text-sm font-semibold transition-colors hover:text-primary">
+      {children}
+    </Link>
   )
 }
 
 export function Layout() {
-  const t = useUi()
-
   return (
-    <>
+    <div className="flex min-h-screen flex-col">
       <ScrollToTop />
-      <header className="nav">
-        <div className="nav-controls">
-          <BurgerMenu />
-        </div>
-        <Link className="brand" to="/" aria-label="M³ Performance">
-          <BrandMark />
-        </Link>
-        <div className="nav-actions">
-          <Link
-            className="nav-secondary-link"
-            to="/ueber-mich"
-          >
-            About
-          </Link>
-          <Link className="btn btn-gold nav-btn-booking" to="/buchen">
-            <span className="nav-btn-booking-full">{t.bookMichel}</span>
-            <span className="nav-btn-booking-short">{t.bookMichelShort}</span>
-          </Link>
-        </div>
-      </header>
-      <Outlet />
-      <footer className="footer footer--minimal">
-        <div className="wrap footer-minimal-wrap">
-          <div className="footer-side footer-side--left">
-            <Link to="/impressum" onClick={scrollToPageStart} className="footer-corner-link">
-              {t.imprint}
-            </Link>
-          </div>
-          <div className="footer-center">
-            <nav className="footer-social" aria-label="Social Media">
-              <a
-                href={contact.instagram}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
-                </svg>
-              </a>
-              <a
-                href={contact.facebook}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Facebook"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                </svg>
-              </a>
-              <a
-                href={contact.youtube}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="YouTube"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                </svg>
-              </a>
-            </nav>
-          </div>
-          <div className="footer-side footer-side--right">
-            <Link to="/datenschutz" onClick={scrollToPageStart} className="footer-corner-link">
-              {t.privacy}
-            </Link>
-          </div>
-        </div>
-      </footer>
-    </>
+      <Header />
+      <div className="flex-1">
+        <Outlet />
+      </div>
+      <Footer />
+    </div>
   )
 }

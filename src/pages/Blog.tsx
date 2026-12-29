@@ -1,9 +1,24 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ArrowRight, Calendar, Clock } from 'lucide-react'
 import { BackLink } from '../components/BackLink'
-import { Img } from '../components/Img'
+import { CheckList } from '../components/PillarStartContent'
 import { useUi } from '../copy'
 import { useLocale } from '../locale'
 import { useContent } from '../useContent'
+import { Button } from '@/components/ui/button'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  CtaBand,
+  InfoCard,
+  ModuleTile,
+  Page,
+  PhotoCard,
+  PillarTag,
+  Section,
+  pillarMeta,
+  type Pillar,
+} from '@/components/site/primitives'
 
 function formatDate(iso: string, lang: string) {
   return new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'de-DE', {
@@ -18,173 +33,152 @@ export function Blog() {
   const { lang } = useLocale()
   const isEn = lang === 'en'
   const { contact, pillars, posts } = useContent()
+  const [filter, setFilter] = useState<string>('all')
+
+  const topics = isEn
+    ? ['M¹ Metabolism & Cellular Energy', 'M² Biomechanics & Fascial Chains', 'M³ Decision Economy & Deep Sleep']
+    : ['M¹ Stoffwechsel & Zellenergie', 'M² Biomechanik & Faszienketten', 'M³ Entscheidungsökonomie & Tiefschlaf']
+
+  const visiblePillars = filter === 'all' ? pillars : pillars.filter((p) => p.id === filter)
 
   return (
-    <main className="bento-page">
-      <div className="wrap">
-        <div style={{ marginBottom: 14 }}>
-          <BackLink fallback="/" home={false} />
-        </div>
-
-        {/* Master Bento Grid */}
-        <section className="bento-grid" aria-label="M³ Journal Bento Grid">
-
-          {/* 1. HERO BENTO CARD (Span 8) */}
-          <article className="bento-card bento-card--hero bento-span-8">
-            <picture className="bento-bg">
-              <source
-                type="image/webp"
-                srcSet="/images/moodboard/mood-focus.webp 1x, /images/moodboard/mood-focus@2x.webp 2x"
-              />
-              <source
-                srcSet="/images/moodboard/mood-focus.jpg 1x, /images/moodboard/mood-focus@2x.jpg 2x"
-              />
-              <img
-                src="/images/moodboard/mood-focus.jpg"
-                alt="M3 Performance Journal"
-                loading="eager"
-                decoding="async"
-                fetchPriority="high"
-                className="bento-bg-img"
-              />
-            </picture>
-            <div className="bento-overlay" />
-            <div className="bento-content bento-content--hero">
-              <h1 className="bento-hero-h1">
-                {t.blogH}
-              </h1>
-              <p className="bento-lead">
-                {t.blogLead}
-              </p>
-              <div className="bento-cta-row" style={{ marginTop: 16 }}>
-                <Link to="/buchen" className="btn-white">
-                  {t.bookMichel}
-                </Link>
-                <a
-                  href={contact.cal}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-white-ghost"
-                  data-cal-link="michelmeier/30min"
-                >
-                  {isEn ? 'Book 30-Min. Slot (Cal.com) →' : '30 Min. Slot buchen (Cal.com) →'}
-                </a>
-              </div>
-            </div>
-          </article>
-
-          {/* 2. JOURNAL EDITORIAL CARD (Span 4) */}
-          <article className="bento-card bento-card--audit-step bento-span-4" style={{ justifyContent: 'space-between', minHeight: 'clamp(440px, 50vh, 540px)' }}>
-            <div>
-              <span className="bento-audit-badge">{isEn ? 'DEEP DIVES & SCIENCE' : 'WISSEN AUS DER PRAXIS'}</span>
-              <h2 className="bento-title" style={{ fontSize: 21 }}>
-                {isEn ? 'No Theory. Biological Logic.' : 'Kein Hype. Reine Biologie.'}
-              </h2>
-              <p className="bento-desc">
-                {isEn
-                  ? 'In-depth essays and protocols breaking down metabolism, fascia architecture, and decision resilience:'
-                  : 'Fundierte Einblicke und konkrete Handlungsmuster zu Stoffwechsel, Biomechanik und mentaler Klarheit:'}
-              </p>
-            </div>
-
-            <ul className="bento-audit-points">
-              <li>{isEn ? 'M¹ Metabolism & Cellular Energy' : 'M¹ Stoffwechsel & Zellenergie'}</li>
-              <li>{isEn ? 'M² Biomechanics & Fascial Chains' : 'M² Biomechanik & Faszienketten'}</li>
-              <li>{isEn ? 'M³ Decision Economy & Deep Sleep' : 'M³ Entscheidungsökonomie & Tiefschlaf'}</li>
-            </ul>
-
-            <div style={{ fontSize: 12, fontWeight: 700, color: '#ffffff', opacity: 0.85 }}>
-              {isEn ? '→ Read in 3–5 minutes' : '→ Lesedauer 3–5 Minuten pro Artikel'}
-            </div>
-          </article>
-
-          {/* 3. PILLAR JOURNAL SECTIONS (Span 12 each) */}
-          {pillars.map((pillar) => {
-            const group = posts.filter((p) => p.pillar === pillar.id)
-            return (
-              <article className="bento-card bento-card--journal bento-span-12" key={pillar.id} style={{ padding: 'clamp(22px, 3vw, 36px)' }}>
-                <div className="bento-card-header" style={{ marginBottom: 20 }}>
-                  <div>
-                    <h2 className="bento-title" style={{ fontSize: 'clamp(20px, 2.4cqi, 28px)' }}>
-                      <span className="bento-pillar-accent" style={{ color: '#ffffff' }}>{pillar.mark}</span> {pillar.name} · {pillar.title}
-                    </h2>
-                    <p className="bento-desc" style={{ maxWidth: '64ch' }}>
-                      {pillar.lead}
-                    </p>
-                  </div>
-                  <Link to={`/${pillar.slug}`} className="btn-white-ghost" style={{ alignSelf: 'flex-start' }}>
-                    {t.blogPillar} →
-                  </Link>
-                </div>
-
-                <div className="bento-audience-grid">
-                  {group.map((post) => (
-                    <Link to={`/blog/${post.slug}`} className="bento-sub-card" key={post.slug} style={{ textDecoration: 'none' }}>
-                      <Img className="bento-sub-media" src={post.image} alt={post.title} />
-                      <div className="bento-sub-body">
-                        <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.6)', fontWeight: 650 }}>
-                          {formatDate(post.date, lang)} · {post.minutes} {t.blogMin}
-                        </span>
-                        <h3 style={{ marginTop: 2 }}>{post.title}</h3>
-                        <p>{post.excerpt}</p>
-                        <span style={{ fontSize: 12, fontWeight: 700, color: '#ffffff', marginTop: 4 }}>
-                          {t.blogRead} →
-                        </span>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </article>
-            )
-          })}
-
-          {/* 4. MASTER BOTTOM CTA BENTO (Span 12) */}
-          <article className="bento-card bento-card--start bento-span-12">
-            <picture className="bento-bg">
-              <source
-                type="image/webp"
-                srcSet="/images/moodboard/mood-elevate.webp 1x, /images/moodboard/mood-elevate@2x.webp 2x"
-              />
-              <source
-                srcSet="/images/moodboard/mood-elevate.jpg 1x, /images/moodboard/mood-elevate.jpg 2x"
-              />
-              <img
-                src="/images/moodboard/mood-elevate.jpg"
-                alt="Standortbestimmung mit Michél"
-                loading="lazy"
-                decoding="async"
-                className="bento-bg-img"
-              />
-            </picture>
-            <div className="bento-overlay" />
-            <div className="bento-content" style={{ maxWidth: 680 }}>
-              <h2 className="bento-title" style={{ fontSize: 'clamp(24px, 3.2cqi, 36px)' }}>
-                {isEn ? 'From Knowledge to Application.' : 'Vom Wissen zur Umsetzung.'}
-              </h2>
-              <p className="bento-lead">
-                {isEn
-                  ? 'Start your 360° read on the matching pillar, or schedule a 20–30 min intro call with Michél.'
-                  : 'Starte auf der passenden Säule oder sprich direkt mit Michél.'}
-              </p>
-              <div className="bento-cta-row" style={{ marginTop: 16 }}>
-                <Link to="/buchen" className="btn-white">
-                  {t.bookMichel}
-                </Link>
-                <a
-                  href={contact.cal}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-white-ghost"
-                  data-cal-link="michelmeier/30min"
-                >
-                  {isEn ? 'Book 30-Min. Slot (Cal.com) →' : '30 Min. Slot buchen (Cal.com) →'}
-                </a>
-              </div>
-            </div>
-          </article>
-
-        </section>
+    <Page>
+      <div className="container-page mb-4">
+        <BackLink fallback="/" home={false} />
       </div>
-    </main>
+
+      {/* ─── HERO + EDITORIAL ─── */}
+      <Section tight className="grid gap-5 lg:grid-cols-3">
+        <PhotoCard
+          src="/images/moodboard/mood-focus.jpg"
+          alt="M³ Performance Journal"
+          priority
+          className="min-h-[440px] lg:col-span-2"
+        >
+          <h1 className="font-display max-w-2xl text-balance text-4xl font-bold uppercase leading-[0.96] tracking-[-0.01em] sm:text-6xl">{t.blogH}</h1>
+          <p className="max-w-xl text-lg text-white/85">{t.blogLead}</p>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <Button asChild size="lg" className="h-12 rounded-none bg-white px-7 text-xs font-extrabold uppercase tracking-[0.16em] text-black hover:bg-primary hover:text-black">
+              <Link to="/buchen">
+                {t.bookMichel} <ArrowRight />
+              </Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="h-12 rounded-none border-white/35 bg-transparent px-7 text-xs font-extrabold uppercase tracking-[0.16em] text-white hover:bg-white/10 hover:text-white"
+            >
+              <a href={contact.cal} target="_blank" rel="noreferrer" data-cal-link="michelmeier/30min">
+                <Calendar className="size-4" />
+                {isEn ? 'Book 30-Min. Slot (Cal.com)' : '30 Min. Slot buchen (Cal.com)'}
+              </a>
+            </Button>
+          </div>
+        </PhotoCard>
+
+        <InfoCard
+          badge={isEn ? 'Deep dives & science' : 'Wissen aus der Praxis'}
+          title={isEn ? 'No Theory. Biological Logic.' : 'Kein Hype. Reine Biologie.'}
+          footer={
+            <span className="inline-flex items-center gap-1.5 text-gold">
+              <Clock className="size-4" />
+              {isEn ? 'Read in 3–5 minutes' : 'Lesedauer 3–5 Minuten pro Artikel'}
+            </span>
+          }
+        >
+          <p className="text-muted-foreground">
+            {isEn
+              ? 'In-depth essays and protocols breaking down metabolism, fascia architecture, and decision resilience:'
+              : 'Fundierte Einblicke und konkrete Handlungsmuster zu Stoffwechsel, Biomechanik und mentaler Klarheit:'}
+          </p>
+          <CheckList items={topics} />
+        </InfoCard>
+      </Section>
+
+      {/* ─── FILTER TABS ─── */}
+      <Section tight className="pb-2">
+        <Tabs value={filter} onValueChange={setFilter}>
+          <TabsList className="h-auto flex-wrap gap-0 rounded-none border bg-transparent p-0">
+            <TabsTrigger value="all" className="rounded-none border-r px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.16em] data-[state=active]:bg-foreground data-[state=active]:text-background">
+              {isEn ? 'All Pillars' : 'Alle Säulen'}
+            </TabsTrigger>
+            {pillars.map((p) => {
+              const m = pillarMeta[p.id as Pillar]
+              return (
+                <TabsTrigger key={p.id} value={p.id} className="rounded-none border-r px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.16em] last:border-r-0 data-[state=active]:bg-foreground data-[state=active]:text-background">
+                  <span className={m.text}>{m.sup}</span>&nbsp;{m.name}
+                </TabsTrigger>
+              )
+            })}
+          </TabsList>
+        </Tabs>
+      </Section>
+
+      {/* ─── PILLAR JOURNAL GROUPS ─── */}
+      {visiblePillars.map((pillar) => {
+        const group = posts.filter((p) => p.pillar === pillar.id)
+        const accent = pillar.id as Pillar
+        return (
+          <Section key={pillar.id}>
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <div className="flex flex-col gap-2">
+                <PillarTag pillar={accent} className="w-fit" />
+                <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+                  {pillar.name} · {pillar.title}
+                </h2>
+                <p className="max-w-2xl text-muted-foreground">{pillar.lead}</p>
+              </div>
+              <Button asChild variant="outline" className="rounded-none text-xs font-extrabold uppercase tracking-[0.16em]">
+                <Link to={`/${pillar.slug}`}>
+                  {t.blogPillar} <ArrowRight />
+                </Link>
+              </Button>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {group.map((post) => (
+                <ModuleTile
+                  key={post.slug}
+                  to={`/blog/${post.slug}`}
+                  image={post.image}
+                  title={post.title}
+                  kicker={post.excerpt}
+                  meta={`${post.minutes} ${t.blogMin}`}
+                  cta={`${formatDate(post.date, lang)} · ${t.blogRead}`}
+                  accent={accent}
+                />
+              ))}
+            </div>
+          </Section>
+        )
+      })}
+
+      <CtaBand
+        image="/images/moodboard/mood-elevate.jpg"
+        title={isEn ? 'From Knowledge to Application.' : 'Vom Wissen zur Umsetzung.'}
+        lead={
+          isEn
+            ? 'Start your 360° read on the matching pillar, or schedule a 20–30 min intro call with Michél.'
+            : 'Starte auf der passenden Säule oder sprich direkt mit Michél.'
+        }
+      >
+        <Button asChild size="lg" className="h-13 rounded-none bg-white px-7 text-xs font-extrabold uppercase tracking-[0.16em] text-black hover:bg-primary hover:text-black">
+          <Link to="/buchen">
+            {t.bookMichel} <ArrowRight />
+          </Link>
+        </Button>
+        <Button
+          asChild
+          size="lg"
+          variant="outline"
+          className="h-13 rounded-none border-white/35 bg-transparent px-7 text-xs font-extrabold uppercase tracking-[0.16em] text-white hover:bg-white/10 hover:text-white"
+        >
+          <a href={contact.cal} target="_blank" rel="noreferrer" data-cal-link="michelmeier/30min">
+            {isEn ? 'Book 30-Min. Slot (Cal.com)' : '30 Min. Slot buchen (Cal.com)'}
+          </a>
+        </Button>
+      </CtaBand>
+    </Page>
   )
 }

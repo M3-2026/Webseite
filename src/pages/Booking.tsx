@@ -1,192 +1,236 @@
+import { ArrowRight, Calendar, Check, Sparkles } from 'lucide-react'
 import { BackLink } from '../components/BackLink'
+import { PaymentLogos } from '../components/PaymentLogos'
 import { useLocale } from '../locale'
 import { useContent } from '../useContent'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
+import {
+  CardBadge,
+  InfoCard,
+  Page,
+  Section,
+  SectionHeader,
+  WhatsAppIcon,
+} from '@/components/site/primitives'
 
 export function Booking() {
   const { lang } = useLocale()
   const isEn = lang === 'en'
   const { contact } = useContent()
 
+  const waHref = contact.wa(
+    isEn
+      ? "Hi Michél, I'm interested in the 30-day mentoring at €150/day."
+      : 'Hallo Michél, ich interessiere mich für die 30-Tage Begleitung für 150€/Tag.',
+  )
+
+  const includes = isEn
+    ? [
+        { title: '360° Baseline & Diagnostics', sub: 'Lab, metabolism & movement audit' },
+        { title: 'Daily Direct Access & Check-ins', sub: 'Daily voice/chat fine-tuning with Michél' },
+        { title: 'Weekly Cal.com Strategy Calls', sub: 'Detailed adjustments & progression review' },
+      ]
+    : [
+        { title: '360° Diagnostik & Kickoff', sub: 'Blutbild, Stoffwechsel- & Bewegungsanalyse' },
+        { title: 'Täglicher 1:1 Direktdraht', sub: 'Tägliche Feedback-Schleife via WhatsApp & Voice' },
+        { title: 'Wöchentliche Strategy Calls', sub: 'Deep-Dive Video-Calls zur Progression' },
+      ]
+
+  const roadmap = isEn
+    ? [
+        { day: 'Day 01', title: '360° Baseline & Goal Definition', sub: 'Comprehensive anamnesis, movement & lifestyle analysis.' },
+        { day: 'Day 02–07', title: 'Acute Reset & Bottleneck Removal', sub: 'Immediate relief of the primary energy leak.' },
+        { day: 'Day 08–21', title: 'Progressive Adaptation & Consolidation', sub: 'Daily fine-tuning of nutrition, stimuli, and recovery.' },
+        { day: 'Day 22–30', title: 'Performance Stabilization & Future Plan', sub: 'Fixed anchoring in your calendar and transition into autonomy.' },
+      ]
+    : [
+        { day: 'Tag 01', title: '360° Baseline & Zieldefinition', sub: 'Ausführliche Anamnese, Bewegungs- & Lebensstilanalyse.' },
+        { day: 'Tag 02–07', title: 'Akuter Reset & Engpass-Beseitigung', sub: 'Sofortige Entlastung des primären Energie-Lecks.' },
+        { day: 'Tag 08–21', title: 'Progressive Adaption & Festigung', sub: 'Tägliches Finetuning von Ernährung, Reizen und Regeneration.' },
+        { day: 'Tag 22–30', title: 'Leistungs-Stabilisierung & Zukunfts-Plan', sub: 'Feste Verankerung im Kalender und Übergang in Autonomie.' },
+      ]
+
+  const faqs = isEn
+    ? [
+        {
+          q: 'Why is 30 days the minimum booking period?',
+          a: 'Biological adaptation across metabolism, fascial chains, and nervous system pathways requires at least 3 to 4 weeks of consistent stimulus. Shorter durations produce temporary relief, not lasting physiological transformation.',
+        },
+        {
+          q: 'Can the mentoring be extended after 30 days?',
+          a: 'Yes. Many clients extend into a 60- or 90-day phase or transition to the flexible M³ System Hold retainer.',
+        },
+        {
+          q: 'How does daily communication work?',
+          a: 'Direct WhatsApp channel with voice notes and rapid feedback loops, combined with scheduled Cal.com video strategy calls.',
+        },
+      ]
+    : [
+        {
+          q: 'Warum beträgt die Mindestabnahme 30 Tage?',
+          a: 'Biologische Adaptionsprozesse (Zellstoffwechsel, Gelenk-Gewebe, Neuroplastizität) benötigen mindestens 3 bis 4 Wochen konsistenter Reize. Alles darunter ist Symptombekämpfung, keine nachhaltige Transformation.',
+        },
+        {
+          q: 'Kann die Begleitung nach 30 Tagen verlängert werden?',
+          a: 'Ja. Viele Klienten verlängern im 30-Tage-Takt oder wechseln im Anschluss in den flexiblen M³ System Hold Modus zur langfristigen Absicherung.',
+        },
+        {
+          q: 'Wie läuft die tägliche Kommunikation ab?',
+          a: 'Über einen direkten, priorisierten WhatsApp-Kanal mit schnellen Feedback-Schleifen und Sprachnachrichten, ergänzt durch geplante Video-Deep-Dives via Cal.com.',
+        },
+      ]
+
   return (
-    <main className="bento-page">
-      <div className="wrap">
-        <div style={{ marginBottom: 14 }}>
-          <BackLink fallback="/" />
-        </div>
-
-        {/* Master Bento Grid */}
-        <section className="bento-grid" aria-label="Michél Meier 1:1 Mentoring Booking">
-
-          {/* 1. HERO BENTO CARD: 1:1 MENTORING OVERVIEW (Span 8) */}
-          <article className="bento-card bento-card--hero bento-card--ink bento-span-12">
-            <div className="bento-content bento-content--hero" style={{ maxWidth: 660 }}>
-              <div className="bento-tag bento-tag--gold" style={{ marginBottom: 6 }}>
-                {isEn ? 'EXCLUSIVE 1:1 MENTORING · MICHÉL MEIER' : 'EXKLUSIVE 1:1 BEGLEITUNG · MICHÉL MEIER'}
-              </div>
-              <h1 className="bento-hero-h1">
-                {isEn ? (
-                  <>High-Performance Mentoring. <span>Daily 1:1 Access.</span></>
-                ) : (
-                  <>1:1 High-Performance Begleitung. <span>Täglicher Zugriff.</span></>
-                )}
-              </h1>
-              <p className="bento-lead">
-                {isEn
-                  ? 'Daily direct access to Michél Meier. No generic templates or delegated coaching. A holistic biological acceleration across metabolism, biomechanics, and nervous system regulation.'
-                  : 'Täglicher direkter Zugriff auf Michél Meier. Kein Standard-Trainingsplan und keine distanzierte Betreuung. Ein ganzheitlich synchronisiertes System über Stoffwechsel, Biomechanik und neuronale Regeneration.'}
-              </p>
-
-              <div className="bento-cta-row" style={{ marginTop: 18 }}>
-                <a
-                  href={contact.wa(
-                    isEn
-                      ? "Hi Michél, I'm interested in the 30-day mentoring at €150/day."
-                      : 'Hallo Michél, ich interessiere mich für die 30-Tage Begleitung für 150€/Tag.',
-                  )}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-wa"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-                  </svg>
-                  {isEn ? 'Message me' : 'Schreib mir'}
-                </a>
-              </div>
-            </div>
-          </article>
-
-          {/* 2. INVESTMENT & TERMS SUMMARY CARD (Span 4) */}
-          <article className="bento-card bento-card--audit-step bento-span-6 bento-pair" style={{ justifyContent: 'space-between' }}>
-            <div>
-              <span className="bento-audit-badge">{isEn ? 'THE INVESTMENT' : 'DIE KONDITIONEN'}</span>
-              
-              <div style={{ margin: '14px 0 10px' }}>
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
-                  <span style={{ fontSize: 'clamp(36px, 4.4cqi, 48px)', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.03em' }}>
-                    150 €
-                  </span>
-                  <span style={{ fontSize: 16, color: 'rgba(255,255,255,0.7)', fontWeight: 600 }}>
-                    {isEn ? '/ day' : '/ Tag'}
-                  </span>
-                </div>
-                <div style={{ fontSize: 13, color: '#fbbf24', fontWeight: 700, marginTop: 4 }}>
-                  {isEn ? 'Minimum duration: 30 days (4,500 €)' : 'Mindestabnahme: 30 Tage (4.500 €)'}
-                </div>
-              </div>
-
-              <p className="bento-desc" style={{ fontSize: 13 }}>
-                {isEn
-                  ? 'Dedicated high-touch performance mentoring. Strictly capped at 3 simultaneous clients for unmatched focus and execution.'
-                  : 'Feste Limitierung auf maximal 3 Klienten parallel, um kompromisslose Betreuungsqualität und messbare Resultate zu garantieren.'}
-              </p>
-            </div>
-
-            <ul className="bento-audit-points" style={{ margin: '16px 0' }}>
-              <li>
-                <div>
-                  <strong>{isEn ? '360° Baseline & Diagnostics' : '360° Diagnostik & Kickoff'}</strong>
-                  <div style={{ fontSize: 12, marginTop: 2 }}>{isEn ? 'Lab, metabolism & movement audit' : 'Blutbild, Stoffwechsel- & Bewegungsanalyse'}</div>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>{isEn ? 'Daily Direct Access & Check-ins' : 'Täglicher 1:1 Direktdraht'}</strong>
-                  <div style={{ fontSize: 12, marginTop: 2 }}>{isEn ? 'Daily voice/chat fine-tuning with Michél' : 'Tägliche Feedback-Schleife via WhatsApp & Voice'}</div>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>{isEn ? 'Weekly Cal.com Strategy Calls' : 'Wöchentliche Strategy Calls'}</strong>
-                  <div style={{ fontSize: 12, marginTop: 2 }}>{isEn ? 'Detailed adjustments & progression review' : 'Deep-Dive Video-Calls zur Progression'}</div>
-                </div>
-              </li>
-            </ul>
-          </article>
-
-          {/* 5. PROCESS & PROTOCOL (Span 6) */}
-          <article className="bento-card bento-card--audit-step bento-span-6 bento-pair" style={{ padding: 'clamp(22px, 3vw, 32px)' }}>
-            <span className="bento-audit-badge">{isEn ? 'THE ROADMAP' : 'DER 30-TAGE-ABLAUF'}</span>
-            <h2 className="bento-title" style={{ fontSize: 21, marginTop: 4 }}>
-              {isEn ? 'Structured Protocol, Zero Guesswork' : 'Strukturierter Fahrplan, null Raten'}
-            </h2>
-            <p className="bento-desc" style={{ fontSize: 13 }}>
-              {isEn
-                ? 'Every day is accounted for with intentional progression:'
-                : 'Jeder Tag hat ein klares Ziel – von der Diagnostik bis zur gefestigten Routine:'}
-            </p>
-            <ul className="bento-audit-points" style={{ marginTop: 14 }}>
-              <li>
-                <div>
-                  <strong>Tag 01: 360° Baseline & Zieldefinition</strong>
-                  <div style={{ fontSize: 12, marginTop: 2 }}>Ausführliche Anamnese, Bewegungs- & Lebensstilanalyse.</div>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>Tag 02–07: Akuter Reset & Engpass-Beseitigung</strong>
-                  <div style={{ fontSize: 12, marginTop: 2 }}>Sofortige Entlastung des primären Energie-Lecks.</div>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>Tag 08–21: Progressive Adaption & Festigung</strong>
-                  <div style={{ fontSize: 12, marginTop: 2 }}>Tägliches Finetuning von Ernährung, Reizen und Regeneration.</div>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>Tag 22–30: Leistungs-Stabilisierung & Zukunfts-Plan</strong>
-                  <div style={{ fontSize: 12, marginTop: 2 }}>Feste Verankerung im Kalender und Übergang in Autonomie.</div>
-                </div>
-              </li>
-            </ul>
-          </article>
-
-          {/* 6. FAQ & FRAMEWORK (Span 6) */}
-          <article className="bento-card bento-card--audit-step bento-span-12" style={{ padding: 'clamp(22px, 3vw, 32px)' }}>
-            <span className="bento-audit-badge">{isEn ? 'FAQ & DETAILS' : 'HÄUFIGE FRAGEN'}</span>
-            <h2 className="bento-title" style={{ fontSize: 21, marginTop: 4 }}>
-              {isEn ? 'Everything You Need to Know' : 'Wichtige Rahmenbedingungen'}
-            </h2>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 14 }}>
-              <div>
-                <strong style={{ fontSize: 14, color: '#ffffff' }}>
-                  {isEn ? 'Why is 30 days the minimum booking period?' : 'Warum beträgt die Mindestabnahme 30 Tage?'}
-                </strong>
-                <p style={{ margin: '4px 0 0', fontSize: 13, color: 'rgba(255,255,255,0.72)', lineHeight: 1.45 }}>
-                  {isEn
-                    ? 'Biological adaptation across metabolism, fascial chains, and nervous system pathways requires at least 3 to 4 weeks of consistent stimulus. Shorter durations produce temporary relief, not lasting physiological transformation.'
-                    : 'Biologische Adaptionsprozesse (Zellstoffwechsel, Gelenk-Gewebe, Neuroplastizität) benötigen mindestens 3 bis 4 Wochen konsistenter Reize. Alles darunter ist Symptombekämpfung, keine nachhaltige Transformation.'}
-                </p>
-              </div>
-
-              <div>
-                <strong style={{ fontSize: 14, color: '#ffffff' }}>
-                  {isEn ? 'Can the mentoring be extended after 30 days?' : 'Kann die Begleitung nach 30 Tagen verlängert werden?'}
-                </strong>
-                <p style={{ margin: '4px 0 0', fontSize: 13, color: 'rgba(255,255,255,0.72)', lineHeight: 1.45 }}>
-                  {isEn
-                    ? 'Yes. Many clients extend into a 60- or 90-day phase or transition to the flexible M³ System Hold retainer.'
-                    : 'Ja. Viele Klienten verlängern im 30-Tage-Takt oder wechseln im Anschluss in den flexiblen M³ System Hold Modus zur langfristigen Absicherung.'}
-                </p>
-              </div>
-
-              <div>
-                <strong style={{ fontSize: 14, color: '#ffffff' }}>
-                  {isEn ? 'How does daily communication work?' : 'Wie läuft die tägliche Kommunikation ab?'}
-                </strong>
-                <p style={{ margin: '4px 0 0', fontSize: 13, color: 'rgba(255,255,255,0.72)', lineHeight: 1.45 }}>
-                  {isEn
-                    ? 'Direct WhatsApp channel with voice notes and rapid feedback loops, combined with scheduled Cal.com video strategy calls.'
-                    : 'Über einen direkten, priorisierten WhatsApp-Kanal mit schnellen Feedback-Schleifen und Sprachnachrichten, ergänzt durch geplante Video-Deep-Dives via Cal.com.'}
-                </p>
-              </div>
-            </div>
-          </article>
-
-        </section>
+    <Page>
+      <div className="container-page mb-4">
+        <BackLink fallback="/" />
       </div>
-    </main>
+
+      {/* ─── HERO ─── */}
+      <Section tight>
+        <div className="relative isolate overflow-hidden bg-neutral-950 px-6 py-14 text-white sm:px-14 sm:py-20">
+          <div className="max-w-3xl">
+            <Badge className="mb-5 gap-1.5 rounded-none border border-primary/40 bg-primary/15 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.2em] text-primary hover:bg-primary/15">
+              <Sparkles className="size-3.5" />
+              {isEn ? 'Exclusive 1:1 Mentoring · Michél Meier' : 'Exklusive 1:1 Begleitung · Michél Meier'}
+            </Badge>
+            <h1 className="font-display text-balance text-4xl font-bold uppercase leading-[0.96] tracking-[-0.01em] sm:text-6xl lg:text-7xl">
+              {isEn ? (
+                <>
+                  High-Performance Mentoring. <span className="text-primary">Daily 1:1 Access.</span>
+                </>
+              ) : (
+                <>
+                  1:1 High-Performance Begleitung. <span className="text-primary">Täglicher Zugriff.</span>
+                </>
+              )}
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-white/80">
+              {isEn
+                ? 'Daily direct access to Michél Meier. No generic templates or delegated coaching. A holistic biological acceleration across metabolism, biomechanics, and nervous system regulation.'
+                : 'Täglicher direkter Zugriff auf Michél Meier. Kein Standard-Trainingsplan und keine distanzierte Betreuung. Ein ganzheitlich synchronisiertes System über Stoffwechsel, Biomechanik und neuronale Regeneration.'}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg" className="h-13 rounded-none bg-white px-7 text-xs font-extrabold uppercase tracking-[0.16em] text-black hover:bg-primary hover:text-black">
+                <a href={waHref} target="_blank" rel="noreferrer">
+                  <WhatsAppIcon /> {isEn ? 'Message me' : 'Schreib mir'}
+                </a>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="h-13 rounded-none border-white/30 bg-transparent px-7 text-xs font-extrabold uppercase tracking-[0.16em] text-white hover:bg-white/10 hover:text-white"
+              >
+                <a href={contact.cal} target="_blank" rel="noreferrer" data-cal-link="michelmeier/30min">
+                  <Calendar className="size-4" />
+                  {isEn ? 'Book 30-Min. Slot' : '30 Min. Slot buchen'} <ArrowRight />
+                </a>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* ─── INVESTMENT + ROADMAP ─── */}
+      <Section className="grid gap-6 lg:grid-cols-2">
+        <InfoCard
+          badge={isEn ? 'The investment' : 'Die Konditionen'}
+          className="border-primary/40 ring-1 ring-primary/20"
+        >
+          <div className="mt-1">
+            <div className="flex items-baseline gap-2">
+              <span className="text-5xl font-extrabold tracking-tight sm:text-6xl">150 €</span>
+              <span className="text-lg font-semibold text-muted-foreground">{isEn ? '/ day' : '/ Tag'}</span>
+            </div>
+            <p className="mt-2 text-sm font-bold text-gold">
+              {isEn ? 'Minimum duration: 30 days (4,500 €)' : 'Mindestabnahme: 30 Tage (4.500 €)'}
+            </p>
+          </div>
+
+          <p className="text-muted-foreground">
+            {isEn
+              ? 'Dedicated high-touch performance mentoring. Strictly capped at 3 simultaneous clients for unmatched focus and execution.'
+              : 'Feste Limitierung auf maximal 3 Klienten parallel, um kompromisslose Betreuungsqualität und messbare Resultate zu garantieren.'}
+          </p>
+
+          <ul className="mt-2 flex flex-col gap-4">
+            {includes.map((item) => (
+              <li key={item.title} className="flex gap-3">
+                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-primary/15 text-primary">
+                  <Check className="size-3.5" />
+                </span>
+                <div>
+                  <strong className="block text-sm font-bold">{item.title}</strong>
+                  <span className="text-xs text-muted-foreground">{item.sub}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-auto pt-4">
+            <Button asChild size="lg" className="h-13 w-full rounded-none bg-foreground text-xs font-extrabold uppercase tracking-[0.16em] text-background hover:bg-primary hover:text-black">
+              <a href={waHref} target="_blank" rel="noreferrer">
+                <WhatsAppIcon /> {isEn ? 'Request 1:1 Mentoring' : '1:1 Begleitung anfragen'}
+              </a>
+            </Button>
+          </div>
+        </InfoCard>
+
+        <InfoCard
+          badge={isEn ? 'The roadmap' : 'Der 30-Tage-Ablauf'}
+          title={isEn ? 'Structured Protocol, Zero Guesswork' : 'Strukturierter Fahrplan, null Raten'}
+        >
+          <p className="text-muted-foreground">
+            {isEn
+              ? 'Every day is accounted for with intentional progression:'
+              : 'Jeder Tag hat ein klares Ziel – von der Diagnostik bis zur gefestigten Routine:'}
+          </p>
+          <ol className="relative mt-2 flex flex-col gap-5 border-l-2 border-primary/30 pl-6">
+            {roadmap.map((step) => (
+              <li key={step.day} className="relative">
+                <span className="absolute -left-[31px] top-1 size-3.5 rounded-full border-2 border-background bg-primary" />
+                <span className="text-xs font-extrabold uppercase tracking-[0.12em] text-gold">{step.day}</span>
+                <strong className="mt-0.5 block text-sm font-extrabold">{step.title}</strong>
+                <p className="mt-0.5 text-sm text-muted-foreground">{step.sub}</p>
+              </li>
+            ))}
+          </ol>
+        </InfoCard>
+      </Section>
+
+      {/* ─── FAQ ─── */}
+      <Section>
+        <div className="grid gap-8 lg:grid-cols-3">
+          <SectionHeader
+            eyebrow={isEn ? 'FAQ & Details' : 'Häufige Fragen'}
+            title={isEn ? 'Everything You Need to Know' : 'Wichtige Rahmenbedingungen'}
+            className="lg:sticky lg:top-24 lg:self-start"
+          />
+          <Accordion type="single" collapsible className="border-t lg:col-span-2">
+            {faqs.map((item) => (
+              <AccordionItem key={item.q} value={item.q}>
+                <AccordionTrigger className="text-base font-bold">{item.q}</AccordionTrigger>
+                <AccordionContent className="text-[15px] leading-relaxed text-muted-foreground">
+                  {item.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </Section>
+
+      {/* ─── PAYMENT TRUST ─── */}
+      <Section tight>
+        <div className="border bg-muted/40 p-6 sm:p-8">
+          <CardBadge>{isEn ? 'Secure Checkout' : 'Sicher bezahlen'}</CardBadge>
+          <div className="mt-4">
+            <PaymentLogos />
+          </div>
+        </div>
+      </Section>
+    </Page>
   )
 }

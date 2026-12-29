@@ -1,4 +1,7 @@
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
+import { Badge } from '@/components/ui/badge'
+import { cn } from '@/lib/utils'
 
 interface BentoDisclosureProps {
   title: string
@@ -7,63 +10,33 @@ interface BentoDisclosureProps {
   children: ReactNode
   defaultOpen?: boolean
   className?: string
+  /** kept for API compatibility – styling now follows the global theme */
   theme?: 'light' | 'dark' | 'auto'
 }
 
-export function BentoDisclosure({
-  title,
-  subtitle,
-  badge,
-  children,
-  defaultOpen = false,
-  className = '',
-  theme = 'auto',
-}: BentoDisclosureProps) {
-  const [isOpen, setIsOpen] = useState(defaultOpen)
-
+/** Single collapsible panel built on shadcn Accordion. */
+export function BentoDisclosure({ title, subtitle, badge, children, defaultOpen = false, className }: BentoDisclosureProps) {
   return (
-    <div
-      className={`bento-disclosure bento-disclosure--${theme} ${isOpen ? 'is-open' : ''} ${className}`}
+    <Accordion
+      type="single"
+      collapsible
+      defaultValue={defaultOpen ? 'item' : undefined}
+      className={cn('border bg-card px-5 text-card-foreground', className)}
     >
-      <button
-        type="button"
-        className="bento-disclosure-btn"
-        onClick={() => setIsOpen(!isOpen)}
-        aria-expanded={isOpen}
-      >
-        <div className="bento-disclosure-header">
-          {badge && <span className="bento-disclosure-badge">{badge}</span>}
-          <div className="bento-disclosure-title-group">
-            <h3 className="bento-disclosure-title">{title}</h3>
-            {subtitle && !isOpen && (
-              <p className="bento-disclosure-teaser">{subtitle}</p>
+      <AccordionItem value="item" className="border-0">
+        <AccordionTrigger className="group/acc items-center gap-4 py-5 hover:no-underline">
+          <div className="flex flex-col items-start gap-1.5 text-left">
+            {badge && (
+              <Badge variant="secondary" className="rounded-full text-[11px] font-bold uppercase tracking-wider">
+                {badge}
+              </Badge>
             )}
+            <h3 className="text-base font-extrabold sm:text-lg">{title}</h3>
+            {subtitle && <p className="text-sm font-normal text-muted-foreground group-data-[state=open]/acc:hidden">{subtitle}</p>}
           </div>
-        </div>
-        <span className="bento-disclosure-icon" aria-hidden="true">
-          <svg
-            viewBox="0 0 24 24"
-            width="16"
-            height="16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="bento-disclosure-chevron"
-          >
-            <polyline points="6 9 12 15 18 9" />
-          </svg>
-        </span>
-      </button>
-
-      <div className="bento-disclosure-body">
-        <div className="bento-disclosure-inner">
-          <div className="bento-disclosure-content">
-            {children}
-          </div>
-        </div>
-      </div>
-    </div>
+        </AccordionTrigger>
+        <AccordionContent className="pb-5 text-[15px] leading-relaxed text-muted-foreground">{children}</AccordionContent>
+      </AccordionItem>
+    </Accordion>
   )
 }

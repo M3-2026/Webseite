@@ -1,10 +1,15 @@
 import { Link } from 'react-router-dom'
+import { ArrowRight, Check, MessageCircle } from 'lucide-react'
 import { BackLink } from '../components/BackLink'
 import { MichelShow } from '../components/MichelShow'
 import { ValueIcon } from '../components/ValueIcon'
 import { useUi } from '../copy'
 import { useLocale } from '../locale'
 import { useContent } from '../useContent'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { CtaBand, Eyebrow, Page, PhotoCard, Section, SectionHeader } from '@/components/site/primitives'
 
 export function About() {
   const t = useUi()
@@ -12,297 +17,144 @@ export function About() {
   const isEn = lang === 'en'
   const { about, contact, wa } = useContent()
 
+  const proofs = isEn
+    ? ['Breakdance World Champion (Battle of the Year)', 'C6/C7 cervical disc herniation recovery', 'Solo fatherhood & high-performance balance']
+    : ['Breakdance Weltmeister (Battle of the Year)', 'C6/C7 Bandscheibenvorfall erfolgreich überwunden', 'Alleinerziehender Vater im High-Performance-Alltag']
+
   return (
-    <main className="bento-page">
-      <div className="wrap">
-        <div style={{ marginBottom: 14 }}>
-          <BackLink fallback="/" home={false} />
-        </div>
-
-        {/* Master Bento Grid */}
-        <section className="bento-grid" aria-label="Michél Meier About Bento Grid">
-
-          {/* 1. HERO BENTO CARD (Span 8 - World Champion & Codex) */}
-          <article className="bento-card bento-card--hero bento-span-8">
-            <picture className="bento-bg">
-              <source
-                type="image/webp"
-                srcSet="/images/moodboard/mood-freeze.webp 1x, /images/moodboard/mood-freeze@2x.webp 2x"
-              />
-              <source
-                srcSet="/images/moodboard/mood-freeze.jpg 1x, /images/moodboard/mood-freeze.jpg 2x"
-              />
-              <img
-                src="/images/moodboard/mood-freeze.jpg"
-                alt="Michél Meier Breakdance World Champion"
-                loading="eager"
-                decoding="async"
-                fetchPriority="high"
-                className="bento-bg-img"
-              />
-            </picture>
-            <div className="bento-overlay" />
-            <div className="bento-content bento-content--hero">
-              <h1 className="bento-hero-h1">
-                Michél Meier. <span>{about.headline}</span>
-              </h1>
-              <p className="bento-lead">„{about.quote}“</p>
-              <div className="bento-cta-row" style={{ marginTop: 16 }}>
-                <a href={wa.talk} target="_blank" rel="noreferrer" className="btn-white">
-                  <svg viewBox="0 0 24 24" fill="currentColor" className="btn-icon" style={{ width: 16, height: 16, marginRight: 6 }}>
-                    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z" />
-                  </svg>
-                  {t.firstTalk}
-                </a>
-                <a
-                  href={contact.cal}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-white-ghost"
-                  data-cal-link="michelmeier/30min"
-                >
-                  {isEn ? 'Book 30-Min. Slot (Cal.com) →' : '30 Min. Slot buchen (Cal.com) →'}
-                </a>
-              </div>
-            </div>
-          </article>
-
-          {/* 2. SUMMARY / BIO CARD (Span 4) - White background with black text */}
-          <article
-            className="bento-card bento-card--audit-step bento-span-4"
-            style={{
-              justifyContent: 'space-between',
-              minHeight: 'clamp(440px, 50vh, 540px)',
-              background: '#ffffff',
-              color: '#111111',
-              border: '1px solid rgba(0, 0, 0, 0.08)',
-              boxShadow: '0 8px 30px rgba(0, 0, 0, 0.12)',
-            }}
-          >
-            <div>
-              <span
-                className="bento-audit-badge"
-                style={{
-                  background: 'rgba(0, 0, 0, 0.07)',
-                  color: '#111111',
-                  borderColor: 'rgba(0, 0, 0, 0.12)',
-                }}
-              >
-                {isEn ? 'PROFILE & CODEX' : 'PROFIL & CODEX'}
-              </span>
-              <h2 className="bento-title" style={{ fontSize: 21, color: '#111111', marginTop: 10 }}>
-                {isEn ? '30+ Years of Movement Practice' : '30+ Jahre Bewegungserfahrung'}
-              </h2>
-              <p className="bento-desc" style={{ marginTop: 8 }}>
-                {about.intro}
-              </p>
-              <p className="bento-desc" style={{ marginTop: 8 }}>
-                {about.bio}
-              </p>
-            </div>
-
-            <ul className="bento-audit-points" style={{ marginTop: 14 }}>
-              <li style={{ color: '#222222' }}>
-                <span style={{ color: '#111111', marginRight: 6 }}>✔</span>
-                {isEn ? 'Breakdance World Champion (Battle of the Year)' : 'Breakdance Weltmeister (Battle of the Year)'}
-              </li>
-              <li style={{ color: '#222222' }}>
-                <span style={{ color: '#111111', marginRight: 6 }}>✔</span>
-                {isEn ? 'C6/C7 cervical disc herniation recovery' : 'C6/C7 Bandscheibenvorfall erfolgreich überwunden'}
-              </li>
-              <li style={{ color: '#222222' }}>
-                <span style={{ color: '#111111', marginRight: 6 }}>✔</span>
-                {isEn ? 'Solo fatherhood & high-performance balance' : 'Alleinerziehender Vater im High-Performance-Alltag'}
-              </li>
-            </ul>
-
-            <div style={{ fontSize: 12, fontWeight: 700, color: '#111111', opacity: 0.9 }}>
-              {isEn ? '→ No dogmas. Real life proof.' : '→ Keine Dogmen. Reine Praxis.'}
-            </div>
-          </article>
-
-          {/* 3. LIFE TIMELINE BENTO (Span 12) - Horizontal timeline layout */}
-          <article className="bento-card bento-card--journal bento-span-12" style={{ padding: 'clamp(22px, 3vw, 36px)' }}>
-            <div className="bento-card-header" style={{ marginBottom: 20 }}>
-              <div>
-                <h2 className="bento-title" style={{ fontSize: 'clamp(20px, 2.4cqi, 28px)' }}>
-                  {t.aboutYears}
-                </h2>
-                <p className="bento-desc" style={{ maxWidth: '64ch' }}>
-                  {isEn
-                    ? 'From the early stages of competitive movement to the systematic origin of M³ Performance.'
-                    : 'Vom frühen Leistungssport über kritische Verletzungen bis zur Geburt des M³ Performance Systems.'}
-                </p>
-              </div>
-            </div>
-
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'row',
-                gap: 16,
-                width: '100%',
-                overflowX: 'auto',
-                paddingBottom: 14,
-                scrollbarWidth: 'none',
-                msOverflowStyle: 'none',
-                scrollSnapType: 'x mandatory',
-                WebkitOverflowScrolling: 'touch',
-              }}
-            >
-              {about.stations.map((s) => (
-                <div
-                  key={s.years}
-                  className="bento-compass-card"
-                  style={{
-                    flex: '0 0 clamp(260px, 24vw, 320px)',
-                    minHeight: 200,
-                    cursor: 'default',
-                    pointerEvents: 'none',
-                    justifyContent: 'flex-start',
-                    scrollSnapAlign: 'start',
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-                    <span style={{ fontSize: 11, fontWeight: 800, color: '#e8a14a', letterSpacing: '0.08em' }}>
-                      {s.years}
-                    </span>
-                    <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#e8a14a', opacity: 0.7 }} />
-                  </div>
-                  <h3 style={{ margin: '4px 0 8px', fontSize: 16, fontWeight: 700, color: '#ffffff' }}>
-                    {s.title}
-                  </h3>
-                  <p style={{ margin: 0, fontSize: 13, color: 'rgba(255,255,255,0.75)', lineHeight: 1.45 }}>
-                    {s.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </article>
-
-          {/* 4. CORE VALUES GRID (Span 12) - Highlight color background */}
-          <article className="bento-card bento-card--journal bento-span-12" style={{ padding: 'clamp(22px, 3vw, 36px)' }}>
-            <div className="bento-card-header" style={{ marginBottom: 20 }}>
-              <div>
-                <h2 className="bento-title" style={{ fontSize: 'clamp(20px, 2.4cqi, 28px)' }}>
-                  {t.aboutValues}
-                </h2>
-                <p className="bento-desc" style={{ maxWidth: '64ch' }}>
-                  {isEn
-                    ? 'The non-negotiable principles that guide every single intervention and coaching relationship.'
-                    : 'Die unverrückbaren Leitlinien, nach denen Michél jedes Coaching und jede Betreuung führt.'}
-                </p>
-              </div>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 14, width: '100%' }}>
-              {about.values.map((v) => (
-                <div
-                  key={v.title}
-                  className="bento-compass-card"
-                  style={{
-                    minHeight: 160,
-                    cursor: 'default',
-                    pointerEvents: 'none',
-                    justifyContent: 'flex-start',
-                    background: 'linear-gradient(145deg, rgba(232, 161, 74, 0.16) 0%, rgba(232, 161, 74, 0.06) 100%)',
-                    borderColor: 'rgba(232, 161, 74, 0.35)',
-                    boxShadow: '0 4px 20px rgba(232, 161, 74, 0.08)',
-                  }}
-                >
-                  <div
-                    style={{
-                      marginBottom: 10,
-                      width: 38,
-                      height: 38,
-                      borderRadius: 10,
-                      background: 'rgba(232, 161, 74, 0.22)',
-                      border: '1px solid rgba(232, 161, 74, 0.45)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#e8a14a',
-                    }}
-                  >
-                    <ValueIcon name={v.icon} />
-                  </div>
-                  <h3 style={{ margin: '0 0 6px', fontSize: 16, fontWeight: 700, color: '#ffffff' }}>
-                    {v.title}
-                  </h3>
-                  <p style={{ margin: 0, fontSize: 13, color: 'rgba(255,255,255,0.85)', lineHeight: 1.45 }}>
-                    {v.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </article>
-
-          {/* 5. ABOUT MICHÉL INTERACTIVE SHOWREEL (Span 12) */}
-          <article className="bento-card bento-card--surface bento-span-12" style={{ padding: 'clamp(24px, 3.5vw, 40px)' }}>
-            <div className="michel-split" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 32, alignItems: 'center', width: '100%' }}>
-              <div className="michel-visual">
-                <MichelShow />
-              </div>
-              <div className="michel-copy">
-                <p className="eyebrow">{t.michelEyebrow}</p>
-                <h2 style={{ fontSize: 'clamp(26px, 3.2cqi, 38px)', margin: '10px 0 16px' }}>{t.michelH}</h2>
-                <div className="michel-block" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                  <p>{t.michelLead}</p>
-                  <p>{t.michelLead2}</p>
-                  <p style={{ fontStyle: 'italic', color: 'var(--gold)' }}>„{t.michelQuote}“</p>
-                  <p className="michel-meta" style={{ fontSize: 13, color: 'var(--muted)' }}>{t.michelMeta}</p>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          {/* 6. MASTER BOTTOM CTA BENTO (Span 12) - High Res Pushup Asset */}
-          <article className="bento-card bento-card--start bento-span-12">
-            <picture className="bento-bg">
-              <source
-                type="image/webp"
-                srcSet="/images/moodboard/mood-pushup.webp 1x, /images/moodboard/mood-pushup@2x.webp 2x"
-              />
-              <source
-                srcSet="/images/moodboard/mood-pushup.jpg 1x, /images/moodboard/mood-pushup.jpg 2x"
-              />
-              <img
-                src="/images/moodboard/mood-pushup.jpg"
-                alt="Standortbestimmung mit Michél"
-                loading="lazy"
-                decoding="async"
-                className="bento-bg-img"
-              />
-            </picture>
-            <div className="bento-overlay" />
-            <div className="bento-content" style={{ maxWidth: 680 }}>
-              <h2 className="bento-title" style={{ fontSize: 'clamp(24px, 3.2cqi, 36px)' }}>
-                {isEn ? 'Work Directly with Michél.' : 'Direkt mit Michél arbeiten.'}
-              </h2>
-              <p className="bento-lead">
-                {isEn
-                  ? 'Get your baseline assessed or schedule your direct 20-30 min intro call.'
-                  : 'Starte mit deiner persönlichen 360° Standortbestimmung oder buche direkt ein 30 Min. Orientierungsgespräch.'}
-              </p>
-              <div className="bento-cta-row" style={{ marginTop: 16 }}>
-                <Link to="/buchen" className="btn-white">
-                  {t.bookMichel}
-                </Link>
-                <a
-                  href={contact.cal}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-white-ghost"
-                  data-cal-link="michelmeier/30min"
-                >
-                  {isEn ? 'Book 30-Min. Slot (Cal.com) →' : '30 Min. Slot buchen (Cal.com) →'}
-                </a>
-              </div>
-            </div>
-          </article>
-
-        </section>
+    <Page>
+      <div className="container-page mb-4">
+        <BackLink fallback="/" home={false} />
       </div>
-    </main>
+
+      {/* ─── HERO + PROFILE ─── */}
+      <Section tight className="grid gap-5 lg:grid-cols-3">
+        <PhotoCard src="/images/moodboard/mood-freeze.jpg" alt="Michél Meier Breakdance World Champion" priority className="min-h-[480px] lg:col-span-2">
+          <h1 className="font-display max-w-2xl text-balance text-4xl font-bold uppercase leading-[0.96] tracking-[-0.01em] sm:text-6xl">
+            Michél Meier. <span className="text-primary">{about.headline}</span>
+          </h1>
+          <p className="max-w-xl text-lg italic text-white/85">„{about.quote}“</p>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <Button asChild size="lg" className="h-12 rounded-none bg-white px-7 text-xs font-extrabold uppercase tracking-[0.16em] text-black hover:bg-primary hover:text-black">
+              <a href={wa.talk} target="_blank" rel="noreferrer">
+                <MessageCircle /> {t.firstTalk}
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="h-12 rounded-none border-white/35 bg-transparent px-7 text-xs font-extrabold uppercase tracking-[0.16em] text-white hover:bg-white/10 hover:text-white">
+              <a href={contact.cal} target="_blank" rel="noreferrer" data-cal-link="michelmeier/30min">
+                {isEn ? 'Book 30-Min. Slot' : '30 Min. Slot buchen'} <ArrowRight />
+              </a>
+            </Button>
+          </div>
+        </PhotoCard>
+
+        <Card className="justify-between rounded-none shadow-none">
+          <CardContent className="flex flex-col gap-4">
+            <Badge variant="secondary" className="w-fit rounded-none text-[10px] font-extrabold uppercase tracking-[0.2em]">
+              {isEn ? 'PROFILE & CODEX' : 'PROFIL & CODEX'}
+            </Badge>
+            <h2 className="text-2xl font-extrabold">{isEn ? '30+ Years of Movement Practice' : '30+ Jahre Bewegungserfahrung'}</h2>
+            <p className="text-muted-foreground">{about.intro}</p>
+            <p className="text-muted-foreground">{about.bio}</p>
+            <ul className="mt-2 flex flex-col gap-2.5">
+              {proofs.map((p) => (
+                <li key={p} className="flex gap-2.5 text-sm font-medium">
+                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-primary/15 text-primary">
+                    <Check className="size-3.5" />
+                  </span>
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <p className="pt-2 text-sm font-bold text-primary">{isEn ? '→ No dogmas. Real life proof.' : '→ Keine Dogmen. Reine Praxis.'}</p>
+          </CardContent>
+        </Card>
+      </Section>
+
+      {/* ─── TIMELINE ─── */}
+      <Section>
+        <SectionHeader
+          eyebrow={isEn ? 'Journey' : 'Werdegang'}
+          title={t.aboutYears}
+          lead={
+            isEn
+              ? 'From the early stages of competitive movement to the systematic origin of M³ Performance.'
+              : 'Vom frühen Leistungssport über kritische Verletzungen bis zur Geburt des M³ Performance Systems.'
+          }
+        />
+        <ol className="relative grid gap-6 border-l-2 border-primary/30 pl-6 md:grid-cols-2 md:border-l-0 md:pl-0 lg:grid-cols-3">
+          {about.stations.map((s) => (
+            <li key={s.years} className="relative md:border md:bg-card md:p-6">
+              <span className="absolute -left-[33px] top-1 size-4 rounded-full border-4 border-background bg-primary md:hidden" />
+              <span className="text-xs font-extrabold tracking-[0.12em] text-m1">{s.years}</span>
+              <h3 className="mt-1 text-lg font-extrabold">{s.title}</h3>
+              <p className="mt-1.5 text-sm text-muted-foreground">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/* ─── VALUES ─── */}
+      <Section>
+        <SectionHeader
+          eyebrow={isEn ? 'Principles' : 'Prinzipien'}
+          title={t.aboutValues}
+          lead={
+            isEn
+              ? 'The non-negotiable principles that guide every single intervention and coaching relationship.'
+              : 'Die unverrückbaren Leitlinien, nach denen Michél jedes Coaching und jede Betreuung führt.'
+          }
+        />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {about.values.map((v) => (
+            <Card key={v.title} className="rounded-none border bg-card shadow-none transition-colors hover:border-foreground/40">
+              <CardContent className="flex flex-col gap-3">
+                <span className="grid size-11 place-items-center border border-border text-gold">
+                  <ValueIcon name={v.icon} />
+                </span>
+                <h3 className="text-lg font-extrabold">{v.title}</h3>
+                <p className="text-sm text-muted-foreground">{v.text}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      {/* ─── SHOWREEL ─── */}
+      <Section>
+        <div className="grid items-center gap-10 md:grid-cols-2">
+          <MichelShow className="shadow-xl" />
+          <div className="flex flex-col gap-4">
+            <Eyebrow>{t.michelEyebrow}</Eyebrow>
+            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t.michelH}</h2>
+            <p className="text-muted-foreground">{t.michelLead}</p>
+            <p className="text-muted-foreground">{t.michelLead2}</p>
+            <blockquote className="border-l-4 border-primary pl-4 text-lg font-semibold italic text-gold">„{t.michelQuote}“</blockquote>
+            <p className="text-sm text-muted-foreground">{t.michelMeta}</p>
+          </div>
+        </div>
+      </Section>
+
+      <CtaBand
+        image="/images/moodboard/mood-pushup.jpg"
+        title={isEn ? 'Work Directly with Michél.' : 'Direkt mit Michél arbeiten.'}
+        lead={
+          isEn
+            ? 'Get your baseline assessed or schedule your direct 20-30 min intro call.'
+            : 'Starte mit deiner persönlichen 360° Standortbestimmung oder buche direkt ein 30 Min. Orientierungsgespräch.'
+        }
+      >
+        <Button asChild size="lg" className="h-13 rounded-none bg-white px-7 text-xs font-extrabold uppercase tracking-[0.16em] text-black hover:bg-primary hover:text-black">
+          <Link to="/buchen">
+            {t.bookMichel} <ArrowRight />
+          </Link>
+        </Button>
+        <Button asChild size="lg" variant="outline" className="h-13 rounded-none border-white/35 bg-transparent px-7 text-xs font-extrabold uppercase tracking-[0.16em] text-white hover:bg-white/10 hover:text-white">
+          <a href={contact.cal} target="_blank" rel="noreferrer" data-cal-link="michelmeier/30min">
+            {isEn ? 'Book 30-Min. Slot (Cal.com)' : '30 Min. Slot buchen (Cal.com)'}
+          </a>
+        </Button>
+      </CtaBand>
+    </Page>
   )
 }
