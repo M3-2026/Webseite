@@ -716,26 +716,24 @@ export function Challenge90() {
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-3">
+                <div className="flex w-full flex-col gap-3">
                   <Button
                     asChild
-                    size="lg"
-                    className="h-14 w-full rounded-none bg-foreground text-xs font-extrabold uppercase tracking-[0.16em] text-background hover:bg-primary hover:text-black"
+                    className="h-13 w-full rounded-none bg-foreground px-4 text-[11px] font-extrabold uppercase tracking-[0.12em] text-background hover:bg-primary hover:text-black sm:text-xs"
                   >
                     <a href={waHref} target="_blank" rel="noreferrer">
-                      {isEn ? 'Start Now — €99/Month' : 'Jetzt Platz sichern — 99 €/Monat'}
-                      <ArrowRight className="ml-2 size-4" />
+                      {isEn ? 'Start Now — €99/Month' : 'Platz sichern — 99 €/Monat'}
+                      <ArrowRight className="ml-2 size-4 shrink-0" />
                     </a>
                   </Button>
                   <Button
                     asChild
-                    size="lg"
                     variant="outline"
-                    className="h-12 w-full rounded-none text-xs font-extrabold uppercase tracking-[0.16em]"
+                    className="h-13 w-full rounded-none bg-background px-4 text-[11px] font-extrabold uppercase tracking-[0.12em] sm:text-xs"
                   >
                     <a href={contact.cal} target="_blank" rel="noreferrer" data-cal-link="michelmeier/30min">
-                      <Calendar className="mr-2 size-4" strokeWidth={1.75} />
-                      {isEn ? 'Book Free Intro Call' : 'Kostenloses Vorgespräch buchen'}
+                      <Calendar className="mr-2 size-4 shrink-0" strokeWidth={1.75} />
+                      {isEn ? 'Book Free Intro Call' : 'Kostenloses Vorgespräch'}
                     </a>
                   </Button>
                 </div>
