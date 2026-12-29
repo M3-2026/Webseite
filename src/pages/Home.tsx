@@ -19,11 +19,11 @@ export function Home() {
     <main className="bg-background text-foreground">
       {/* ─── FULL-BLEED EDITORIAL HERO ─── */}
       <section className="relative isolate flex min-h-[calc(100svh-3.5rem)] flex-col justify-end overflow-hidden bg-neutral-950 text-white sm:min-h-[calc(100svh-4rem)]">
-        <div className="absolute inset-0 -z-10 [&_img]:hero-img [&_img]:size-full [&_img]:object-cover [&_img]:object-[center_28%]">
-          <Img src="/images/moodboard/mood-freeze@2x.jpg" alt="M³ Performance — Michél Meier" priority max />
+        <div className="absolute inset-0 -z-10 [&_img]:hero-img [&_img]:size-full [&_img]:object-cover [&_img]:object-[center_20%]">
+          <Img src="/images/mod-training-v2@2x.jpg" alt="M³ Performance — Michél Meier" priority max />
         </div>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/30 to-black/15" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/65 via-black/20 to-transparent" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/82 via-black/30 to-black/10" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/68 via-black/25 to-transparent" />
 
         <div className="container-page pb-12 pt-20 sm:pb-24 sm:pt-28">
           <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-primary">
