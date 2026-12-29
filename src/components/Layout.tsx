@@ -77,102 +77,149 @@ function useNav() {
   }
 }
 
-function ThemeToggle() {
-  const { theme, setMode } = useTheme()
-  const night = theme === 'night'
-  return (
-    <Button
-      variant="ghost"
-      size="icon"
-      aria-label={night ? 'Tagmodus' : 'Nachtmodus'}
-      onClick={() => setMode(night ? 'day' : 'night')}
-    >
-      {night ? <Sun className="size-5" /> : <Moon className="size-5" />}
-    </Button>
-  )
-}
-
-function LangToggle() {
-  const { lang, setLang } = useLocale()
-  return (
-    <Button variant="ghost" size="sm" className="font-bold" onClick={() => setLang(lang === 'de' ? 'en' : 'de')}>
-      {lang === 'de' ? 'EN' : 'DE'}
-    </Button>
-  )
-}
-
 function NavDrawer() {
   const [open, setOpen] = useState(false)
   const t = useUi()
   const { isEn, services } = useNav()
+  const { lang, setLang } = useLocale()
+  const { theme, setMode } = useTheme()
+  const night = theme === 'night'
+
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="rounded-none" aria-label={isEn ? 'Open menu' : 'Menü öffnen'}>
-          <Menu className="size-5" />
-        </Button>
+        <button
+          type="button"
+          aria-label={isEn ? 'Open menu' : 'Menü öffnen'}
+          className="group inline-flex h-10 items-center gap-2.5 px-1 text-xs font-extrabold uppercase tracking-[0.2em] text-foreground transition-colors hover:text-gold"
+        >
+          <Menu className="size-5" strokeWidth={1.6} />
+          <span className="hidden sm:inline">{isEn ? 'Menu' : 'Menü'}</span>
+        </button>
       </SheetTrigger>
-      <SheetContent side="left" className="w-[88vw] max-w-sm gap-0 rounded-none p-0">
-        <SheetHeader className="border-b p-5">
+      <SheetContent side="left" className="flex w-[88vw] max-w-sm flex-col gap-0 rounded-none p-0">
+        <SheetHeader className="border-b px-6 py-5">
           <SheetTitle asChild>
             <Link to="/" onClick={() => setOpen(false)} className="text-2xl">
               <BrandMark />
             </Link>
           </SheetTitle>
         </SheetHeader>
-        <nav className="flex flex-1 flex-col gap-7 overflow-y-auto p-6" aria-label="Hauptnavigation">
-          <div className="flex flex-col gap-2">
-            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
-              {isEn ? 'Pillars' : 'Säulen'}
-            </span>
-            {pillars.map((p) => {
-              const m = pillarMeta[p.key]
-              return (
-                <Link
-                  key={p.key}
-                  to={m.to}
-                  onClick={() => setOpen(false)}
-                  className="flex items-center gap-3 border p-3 transition-colors hover:border-foreground/40 hover:bg-muted/50"
-                >
-                  <span className={cn('grid size-9 place-items-center text-xs font-extrabold text-white', m.bg)}>{m.sup}</span>
-                  <span className="flex flex-col">
-                    <span className="text-sm font-extrabold tracking-tight">{m.name}</span>
-                    <span className="text-xs text-muted-foreground">{isEn ? p.en : p.de}</span>
-                  </span>
-                </Link>
-              )
-            })}
-          </div>
-          <div className="flex flex-col gap-1 border-t pt-5">
-            <span className="mb-1 text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
-              {isEn ? 'Navigation' : 'Navigation'}
-            </span>
-            <Link to="/" onClick={() => setOpen(false)} className="px-2 py-2 text-sm font-bold uppercase tracking-[0.12em] hover:text-primary">
-              {isEn ? 'Home' : 'Startseite'}
+
+        <nav className="flex flex-1 flex-col gap-7 overflow-y-auto px-6 py-6" aria-label="Hauptnavigation">
+          {/* Primary Navigation */}
+          <div className="flex flex-col divide-y border-y">
+            <Link
+              to="/"
+              onClick={() => setOpen(false)}
+              className="flex items-center justify-between py-3.5 text-sm font-extrabold uppercase tracking-[0.14em] transition-colors hover:text-gold"
+            >
+              <span>{isEn ? 'Home' : 'Startseite'}</span>
+              <ArrowRight className="size-3.5 opacity-40" />
             </Link>
             {services.map((s) => (
               <Link
                 key={s.to}
                 to={s.to}
                 onClick={() => setOpen(false)}
-                className="px-2 py-2 text-sm font-bold uppercase tracking-[0.12em] hover:text-primary"
+                className="flex items-center justify-between py-3.5 text-sm font-extrabold uppercase tracking-[0.14em] transition-colors hover:text-gold"
               >
-                {s.label}
+                <span>{s.label}</span>
+                <ArrowRight className="size-3.5 opacity-40" />
               </Link>
             ))}
-            <Link to="/buchen" onClick={() => setOpen(false)} className="px-2 py-2 text-sm font-bold uppercase tracking-[0.12em] hover:text-primary">
-              {t.bookMichel}
+            <Link
+              to="/buchen"
+              onClick={() => setOpen(false)}
+              className="flex items-center justify-between py-3.5 text-sm font-extrabold uppercase tracking-[0.14em] transition-colors hover:text-gold"
+            >
+              <span>{t.bookMichel}</span>
+              <ArrowRight className="size-3.5 opacity-40" />
             </Link>
           </div>
-          <Button
-            asChild
-            size="lg"
-            className="mt-auto h-12 rounded-none bg-foreground text-xs font-extrabold uppercase tracking-[0.16em] text-background hover:bg-primary hover:text-black"
-          >
-            <Link to="/90-tage-challenge" onClick={() => setOpen(false)}>
-              {isEn ? '90-Day Challenge · Jan 4' : '90-Tage Challenge · 4. Jan'} <ArrowRight className="ml-2 size-4" />
-            </Link>
-          </Button>
+
+          {/* Pillars */}
+          <div className="flex flex-col gap-2">
+            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+              {isEn ? 'The M³ System' : 'Das M³ System'}
+            </span>
+            <div className="grid gap-1.5">
+              {pillars.map((p) => {
+                const m = pillarMeta[p.key]
+                return (
+                  <Link
+                    key={p.key}
+                    to={m.to}
+                    onClick={() => setOpen(false)}
+                    className="flex items-center justify-between border px-3.5 py-2.5 transition-colors hover:border-foreground/40 hover:bg-muted/40"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <span className={cn('text-xs font-extrabold', m.text)}>{m.sup}</span>
+                      <span className="text-xs font-extrabold uppercase tracking-[0.14em]">{m.name}</span>
+                    </span>
+                    <span className="text-xs text-muted-foreground">{isEn ? p.en : p.de}</span>
+                  </Link>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* Preferences inside Menu: Language + Day/Night */}
+          <div className="mt-auto grid grid-cols-2 gap-3 border-t pt-5">
+            <div>
+              <span className="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                {isEn ? 'Language' : 'Sprache'}
+              </span>
+              <div className="grid grid-cols-2 border">
+                {(['de', 'en'] as const).map((code) => (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => setLang(code)}
+                    aria-pressed={lang === code}
+                    className={cn(
+                      'py-2 text-xs font-extrabold uppercase tracking-[0.14em] transition-colors first:border-r',
+                      lang === code ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground',
+                    )}
+                  >
+                    {code}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <span className="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                {isEn ? 'Theme' : 'Ansicht'}
+              </span>
+              <div className="grid grid-cols-2 border">
+                <button
+                  type="button"
+                  onClick={() => setMode('day')}
+                  aria-pressed={!night}
+                  aria-label={isEn ? 'Light mode' : 'Tagmodus'}
+                  className={cn(
+                    'flex items-center justify-center border-r py-2 transition-colors',
+                    !night ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  <Sun className="size-3.5" strokeWidth={1.75} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMode('night')}
+                  aria-pressed={night}
+                  aria-label={isEn ? 'Dark mode' : 'Nachtmodus'}
+                  className={cn(
+                    'flex items-center justify-center py-2 transition-colors',
+                    night ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  <Moon className="size-3.5" strokeWidth={1.75} />
+                </button>
+              </div>
+            </div>
+          </div>
         </nav>
       </SheetContent>
     </Sheet>
@@ -182,29 +229,31 @@ function NavDrawer() {
 function Header() {
   const { isEn } = useNav()
   return (
-    <header className="sticky top-0 z-50 border-b bg-background/85 backdrop-blur-xl supports-[backdrop-filter]:bg-background/75">
-      <div className="container-page flex h-14 items-center justify-between gap-2 sm:h-16">
-        <div className="flex items-center gap-2 sm:gap-3">
-          <NavDrawer />
-          <Link to="/" aria-label="M³ Performance" className="text-xl sm:text-2xl">
-            <BrandMark />
-          </Link>
-        </div>
+    <header className="sticky top-0 z-50 border-b bg-background/90 backdrop-blur-xl supports-[backdrop-filter]:bg-background/80">
+      <div className="container-page relative flex h-14 items-center justify-between sm:h-16">
+        {/* Left: Minimal Menu Trigger */}
+        <NavDrawer />
 
-        <div className="flex items-center gap-0.5 sm:gap-1">
-          <LangToggle />
-          <ThemeToggle />
-          <Button
-            asChild
-            className="ml-1 h-9 rounded-none bg-foreground px-3 text-[11px] font-extrabold uppercase tracking-[0.14em] text-background hover:bg-primary hover:text-black sm:ml-2 sm:px-5 sm:text-xs sm:tracking-[0.16em]"
-          >
-            <Link to="/90-tage-challenge">
-              <span className="sm:hidden">{isEn ? '90 Days' : '90 Tage'}</span>
-              <span className="hidden sm:inline">{isEn ? '90 Days · Jan 4' : '90 Tage · 4. Jan'}</span>
-              <ArrowRight className="ml-1 size-3.5" />
-            </Link>
-          </Button>
-        </div>
+        {/* Center: Symmetrical Brand Mark */}
+        <Link
+          to="/"
+          aria-label="M³ Performance"
+          className="absolute left-1/2 -translate-x-1/2 text-xl tracking-tight transition-opacity hover:opacity-80 sm:text-2xl"
+        >
+          <BrandMark />
+        </Link>
+
+        {/* Right: Single High-Contrast CTA */}
+        <Button
+          asChild
+          className="h-9 rounded-none bg-foreground px-3.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-background hover:bg-primary hover:text-black sm:h-10 sm:px-6 sm:text-xs"
+        >
+          <Link to="/90-tage-challenge">
+            <span className="sm:hidden">{isEn ? '90 Days' : '90 Tage'}</span>
+            <span className="hidden sm:inline">{isEn ? '90 Days · Jan 4' : '90 Tage · 4. Jan'}</span>
+            <ArrowRight className="ml-1.5 size-3.5" />
+          </Link>
+        </Button>
       </div>
     </header>
   )
