@@ -89,99 +89,71 @@ export function Challenge90() {
     )
   }
 
-  const pillars: { num: string; tag: string; title: string; body: string; icon: LucideIcon }[] = isEn
+  const pillars: {
+    num: string
+    tag: string
+    title: string
+    body: string
+    img: string
+    alt: string
+    icon: LucideIcon
+  }[] = isEn
     ? [
         {
           num: '01',
-          tag: 'FOOD · NUTRITION & SUPPLEMENTS',
-          title: 'Modular Plan. Zero Dogma.',
-          body: 'Build a realistic weekly framework around protein, vegetables/fruit, and satisfying sides — keeping favorite meals and social events in mind. Targeted LifePlus supplementation explained clearly. Weekly weight averages, zero group comparison.',
-          icon: Utensils,
-        },
-        {
-          num: '02',
-          tag: 'MOVE · TRAINING & DAILY MOTION',
-          title: 'Dose Smart. Stay Consistent.',
-          body: '2 sessions/week as a strong baseline, 3 as the target, 4 optional. Full-body or 2-day split (gym, home, or class) with clean progression, realistic fallback plans, and daily steps instead of mandatory cardio.',
-          icon: Dumbbell,
-        },
-        {
-          num: '03',
-          tag: 'REPEAT · CHECK-INS & ACCOUNTABILITY',
-          title: 'Built for a Normal Tuesday.',
-          body: 'Short weekly check-ins covering training, nutrition, sleep/energy, and one concrete next step. Measured strictly against your own starting point. A missed day is a pause — never a quit.',
-          icon: Repeat,
-        },
-      ]
-    : [
-        {
-          num: '01',
-          tag: 'FOOD · ERNÄHRUNG & SUPPLEMENTIERUNG',
-          title: 'Baukasten statt Einheitsplan.',
-          body: 'Ein einfacher Wochenbaukasten aus Protein, Gemüse/Obst und sättigenden Beilagen — Lieblingsgerichte und soziale Anlässe bleiben Teil des Plans. Sinnvolle LifePlus-Supplementierung klar eingeordnet. Fortschritt im Wochenmittel, ohne Gruppenvergleich.',
-          icon: Utensils,
-        },
-        {
-          num: '02',
-          tag: 'MOVE · TRAINING & ALLTAGSBEWEGUNG',
-          title: 'Passend dosieren. Dranbleiben.',
-          body: '2 Einheiten als starker Mindeststandard, 3 als empfohlenes Ziel, 4 optional. Ganzkörper oder 2er-Split (Studio, Zuhause oder Kurs) mit sauberer Progression, Ausweichplan statt Nachhol-Stress und realistischer Alltagsbewegung.',
-          icon: Dumbbell,
-        },
-        {
-          num: '03',
-          tag: 'REPEAT · CHECK-INS & VERBINDLICHKEIT',
-          title: 'Für einen ganz normalen Dienstag.',
-          body: 'Kurzer Wochencheck zu Training, Ernährung, Bewegung/Schlaf und einem konkreten nächsten Schritt. Fortschritt wird allein am eigenen Ausgangspunkt gemessen. Ein verpasster Tag ist eine Unterbrechung, kein Abbruch.',
-          icon: Repeat,
-        },
-      ]
-
-  const transformations = isEn
-    ? [
-        {
+          tag: 'M¹ · FOOD',
+          title: 'Steady Energy.',
+          body: 'Simple weekly meal structure & targeted LifePlus supplementation — no bans, no crash diets.',
           img: 'https://images.unsplash.com/photo-1637579674775-7f868ee3c92d?auto=format&fit=crop&w=900&q=85',
-          alt: 'Smiling athletic woman after gym session',
-          tag: 'ENERGY · M¹ FOOD',
-          title: 'Steady Energy All Day',
-          detail: 'No afternoon crash. Clear meal structure that fits a real Tuesday.',
+          alt: 'Smiling athletic woman after training',
+          icon: Utensils,
         },
         {
+          num: '02',
+          tag: 'M² · MOVE',
+          title: 'Visible Strength.',
+          body: '2–4×/week smart progression (gym or home) plus realistic daily movement — zero burnout.',
           img: 'https://images.unsplash.com/photo-1694712301331-1088f9dacb1a?auto=format&fit=crop&w=900&q=85',
           alt: 'Confident smiling man after strength workout',
-          tag: 'STRENGTH · M² MOVE',
-          title: 'Visible Strength & Posture',
-          detail: '3×/week smart progression instead of burnout workouts.',
+          icon: Dumbbell,
         },
         {
+          num: '03',
+          tag: 'M³ · REPEAT',
+          title: 'Results That Stay.',
+          body: 'Short weekly check-ins & Saturday Zooms. Measured against your own baseline — never others.',
           img: 'https://images.unsplash.com/photo-1732139775274-b241f8ee98de?auto=format&fit=crop&w=900&q=85',
           alt: 'Smiling runner outdoors with high energy',
-          tag: 'MOMENTUM · M³ REPEAT',
-          title: 'Results That Stay',
-          detail: 'Built over 90 days so your new level holds well beyond March 31.',
+          icon: Repeat,
         },
       ]
     : [
         {
+          num: '01',
+          tag: 'M¹ · FOOD',
+          title: 'Konstante Energie.',
+          body: 'Einfacher Wochenbaukasten & sinnvolle LifePlus-Supplementierung — ohne Verbotslisten.',
           img: 'https://images.unsplash.com/photo-1637579674775-7f868ee3c92d?auto=format&fit=crop&w=900&q=85',
           alt: 'Lächelnde Sportlerin nach dem Training',
-          tag: 'ENERGIE · M¹ FOOD',
-          title: 'Konstante Tagesenergie',
-          detail: 'Kein Nachmittagstief. Ein Wochenbaukasten, der im echten Alltag trägt.',
+          icon: Utensils,
         },
         {
+          num: '02',
+          tag: 'M² · MOVE',
+          title: 'Spürbare Kraft.',
+          body: '2–4×/Woche saubere Progression (Studio oder Home) plus realistische Alltagsbewegung.',
           img: 'https://images.unsplash.com/photo-1694712301331-1088f9dacb1a?auto=format&fit=crop&w=900&q=85',
           alt: 'Selbstbewusster Sportler mit breitem Lächeln nach dem Krafttraining',
-          tag: 'KRAFT · M² MOVE',
-          title: 'Spürbare Kraft & Haltung',
-          detail: '3×/Woche saubere Progression statt planlosem Auspowern.',
+          icon: Dumbbell,
         },
         {
+          num: '03',
+          tag: 'M³ · REPEAT',
+          title: 'Fortschritt, der bleibt.',
+          body: 'Kurze Wochenchecks & Samstags-Zooms — gemessen allein am eigenen Startpunkt.',
           img: 'https://images.unsplash.com/photo-1732139775274-b241f8ee98de?auto=format&fit=crop&w=900&q=85',
           alt: 'Lächelnder Läufer voller Energie im Freien',
-          tag: 'DRANBLEIBEN · M³ REPEAT',
-          title: 'Fortschritt, der bleibt',
-          detail: '90 Tage sauber aufgebaut — für ein Niveau, das auch nach dem 31. März hält.',
+          icon: Repeat,
         },
       ]
 
@@ -502,113 +474,68 @@ export function Challenge90() {
         </div>
       </section>
 
-      {/* ─── 2. ZIEL, LEITIDEE & FOOD. MOVE. REPEAT. ─── */}
-      <section className="border-b py-14 sm:py-24">
-        <Reveal className="container-page">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold">
-                {isEn ? 'THE PRINCIPLE' : 'ZIEL & LEITIDEE'}
-              </p>
-              <h2 className="font-display mt-3 text-balance text-3xl font-bold uppercase tracking-[-0.01em] sm:text-5xl">
-                {isEn
-                  ? 'Clear framework. Individual execution.'
-                  : 'Klarer Rahmen. Individuelle Umsetzung.'}
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-                {isEn
-                  ? 'Every participant picks one primary goal — fat loss, strength, fitness, or consistent habits. No crash diets, no rigid template, and zero comparison between bodies.'
-                  : 'Jede Person wählt ihr eigenes Hauptziel: Körperfett reduzieren, Kraft aufbauen, fitter werden oder wieder regelmäßig trainieren. Keine Crash-Diät, kein Pflichtprogramm und kein Vergleich der Körper untereinander.'}
-              </p>
-            </div>
-            <a
-              href="#pricing"
-              className="group inline-flex w-fit shrink-0 items-center gap-2 border-b border-foreground pb-1 text-xs font-extrabold uppercase tracking-[0.18em] transition-colors hover:border-primary hover:text-gold"
-            >
-              {isEn ? 'See Pricing' : 'Konditionen ansehen'}
-              <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
-            </a>
-          </div>
-
-          <div className="mt-14 grid divide-y border-y md:grid-cols-3 md:divide-x md:divide-y-0">
-            {pillars.map((p) => {
-              const Icon = p.icon
-              return (
-                <div key={p.num} className="flex flex-col gap-4 py-8 md:px-8 md:first:pl-0 md:last:pr-0">
-                  <div className="flex items-center justify-between">
-                    <span className="flex size-10 items-center justify-center border border-border text-gold">
-                      <Icon className="size-5" strokeWidth={1.6} />
-                    </span>
-                    <span className="font-display text-lg font-bold tracking-[0.06em] text-muted-foreground/70">{p.num}</span>
-                  </div>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
-                    {p.tag}
-                  </span>
-                  <h3 className="text-2xl font-extrabold tracking-tight">{p.title}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{p.body}</p>
-                </div>
-              )
-            })}
-          </div>
-        </Reveal>
-      </section>
-
-      {/* ─── EDITORIAL STATEMENT BAND (warm-stone contrast break) ─── */}
-      <section className="border-b bg-stone-surface py-14 sm:py-20">
-        <Reveal className="container-page max-w-4xl text-center">
-          <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-gold">
-            {isEn ? 'THE PHILOSOPHY' : 'DIE HALTUNG'}
-          </p>
-          <blockquote className="font-display mt-4 text-balance text-2xl font-bold uppercase leading-[1.12] tracking-[-0.01em] sm:text-4xl lg:text-5xl">
-            {isEn
-              ? '“Don’t start perfect. Start with a plan that still works on an ordinary Tuesday.”'
-              : '„Nicht perfekt starten. Sondern mit einem Plan, der auch an einem ganz normalen Dienstag funktioniert.“'}
-          </blockquote>
-        </Reveal>
-      </section>
-
-      {/* ─── 2B. TRANSFORMATION & ENERGY GALLERY (horizontal snap-scroll on mobile) ─── */}
+      {/* ─── 2. UNIFIED MINIMALISTIC SECTION: FOOD · MOVE · REPEAT ─── */}
       <section className="border-b py-14 sm:py-24">
         <Reveal className="container-page">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold">
-                {isEn ? 'THE TRANSFORMATION' : 'DIE TRANSFORMATION'}
+                FOOD · MOVE · REPEAT
               </p>
               <h2 className="font-display mt-3 text-balance text-3xl font-bold uppercase tracking-[-0.01em] sm:text-5xl">
-                {isEn ? 'Energy you feel. Results you see.' : 'Energie, die man spürt. Resultate, die man sieht.'}
+                {isEn
+                  ? 'Not perfect. Built for a real Tuesday.'
+                  : 'Nicht perfekt. Sondern für einen normalen Dienstag.'}
               </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {isEn
+                  ? 'No crash diets, no rigid templates, zero body comparison — three clear pillars for 90 days.'
+                  : 'Keine Crash-Diät, kein Einheitsplan, kein Körpervergleich — drei klare Bausteine für 90 Tage.'}
+              </p>
             </div>
             <a
               href="#schedule"
               className="group inline-flex w-fit shrink-0 items-center gap-2 border-b border-foreground pb-1 text-xs font-extrabold uppercase tracking-[0.18em] transition-colors hover:border-primary hover:text-gold"
             >
-              {isEn ? 'Build Your Blueprint' : 'Deinen Plan erstellen'}
+              {isEn ? 'Build Your Plan' : 'Deinen Plan erstellen'}
               <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
             </a>
           </div>
 
           <div className="-mx-4 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0">
-            {transformations.map((item) => (
-              <article
-                key={item.title}
-                className="group relative isolate flex aspect-[3/4] w-[78vw] shrink-0 snap-start flex-col justify-end overflow-hidden bg-neutral-950 p-5 text-white ring-1 ring-inset ring-white/10 sm:w-auto sm:p-6"
-              >
-                <img
-                  src={item.img}
-                  alt={item.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="editorial-img absolute inset-0 -z-10 size-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/92 via-black/35 to-black/5" />
-                <span className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-primary">
-                  {item.tag}
-                </span>
-                <h3 className="mt-1.5 text-xl font-extrabold tracking-tight">{item.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-white/80">{item.detail}</p>
-              </article>
-            ))}
+            {pillars.map((p) => {
+              const Icon = p.icon
+              return (
+                <article
+                  key={p.num}
+                  className="group relative isolate flex aspect-[3/4] w-[78vw] shrink-0 snap-start flex-col justify-between overflow-hidden bg-neutral-950 p-5 text-white ring-1 ring-inset ring-white/10 sm:w-auto sm:p-6"
+                >
+                  <img
+                    src={p.img}
+                    alt={p.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="editorial-img absolute inset-0 -z-10 size-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/92 via-black/35 to-black/25" />
+
+                  <div className="flex items-center justify-between">
+                    <span className="flex size-8 items-center justify-center border border-white/20 bg-black/35 text-primary backdrop-blur-xs">
+                      <Icon className="size-4" strokeWidth={1.7} />
+                    </span>
+                    <span className="font-display text-sm font-bold tracking-[0.1em] text-white/60">{p.num}</span>
+                  </div>
+
+                  <div>
+                    <span className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-primary">
+                      {p.tag}
+                    </span>
+                    <h3 className="mt-1.5 text-xl font-extrabold tracking-tight sm:text-2xl">{p.title}</h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-white/80 sm:text-sm">{p.body}</p>
+                  </div>
+                </article>
+              )
+            })}
           </div>
         </Reveal>
       </section>
