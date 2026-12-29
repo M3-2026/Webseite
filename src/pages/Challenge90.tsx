@@ -185,6 +185,54 @@ export function Challenge90() {
         },
       ]
 
+  const timeline = isEn
+    ? [
+        {
+          day: 'DAY 14',
+          phase: 'WEEK 01–02 · FOUNDATION',
+          title: 'Calm Energy. Clear Rhythm.',
+          body: 'Blood sugar stabilizes, afternoon crashes fade, and your first 2–3 weekly workouts sit reliably in your real calendar.',
+          progress: 'w-1/3',
+        },
+        {
+          day: 'DAY 45',
+          phase: 'WEEK 03–06 · MOMENTUM',
+          title: 'Noticeable Strength & Posture.',
+          body: 'Clean technique pays off: measurable progression in your training log, calmer digestion, deeper sleep, and visible body recomposition.',
+          progress: 'w-2/3',
+        },
+        {
+          day: 'DAY 90',
+          phase: 'WEEK 07–12 · NEW STANDARD',
+          title: 'Autopilot — Not Willpower.',
+          body: 'No diet mindset, no yo-yo rebound. You leave March 31 with a repeatable system that holds through busy work weeks and travel.',
+          progress: 'w-full',
+        },
+      ]
+    : [
+        {
+          day: 'TAG 14',
+          phase: 'WOCHE 01–02 · FUNDAMENT',
+          title: 'Ruhige Energie. Fester Rhythmus.',
+          body: 'Der Blutzucker beruhigt sich, das Nachmittagstief verschwindet und deine ersten 2–3 Trainingseinheiten sitzen verlässlich im Kalender.',
+          progress: 'w-1/3',
+        },
+        {
+          day: 'TAG 45',
+          phase: 'WOCHE 03–06 · DYNAMIK',
+          title: 'Spürbare Kraft & Haltung.',
+          body: 'Saubere Technik zahlt sich aus: messbare Steigerung im Trainingslog, ruhigere Verdauung, tieferer Schlaf und sichtbare Körperkomposition.',
+          progress: 'w-2/3',
+        },
+        {
+          day: 'TAG 90',
+          phase: 'WOCHE 07–12 · NEUER STANDARD',
+          title: 'Autopilot statt Willenskraft.',
+          body: 'Kein Diät-Kopf mehr, kein Jo-Jo. Du gehst am 31. März mit einem System raus, das auch in engen Arbeitswochen stabil trägt.',
+          progress: 'w-full',
+        },
+      ]
+
   const checkins: { k: string; v: string; icon: LucideIcon }[] = isEn
     ? [
         { k: 'Training', v: 'Planned vs. completed sessions plus a brief performance note.', icon: Dumbbell },
@@ -565,8 +613,56 @@ export function Challenge90() {
         </Reveal>
       </section>
 
+      {/* ─── 2C. 90-TAGE-ERGEBNIS-TIMELINE (TAG 14 → TAG 45 → TAG 90) ─── */}
+      <section className="border-b bg-stone-surface py-14 sm:py-24">
+        <Reveal className="container-page">
+          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold">
+                {isEn ? 'THE 90-DAY PROGRESSION' : 'WAS SICH IN 90 TAGEN VERÄNDERT'}
+              </p>
+              <h2 className="font-display mt-3 text-balance text-3xl font-bold uppercase tracking-[-0.01em] sm:text-5xl">
+                {isEn ? 'From Day 14 to a permanent standard.' : 'Von Tag 14 zum neuen Standard.'}
+              </h2>
+            </div>
+            <a
+              href="#pricing"
+              className="group inline-flex w-fit shrink-0 items-center gap-2 border-b border-foreground pb-1 text-xs font-extrabold uppercase tracking-[0.18em] transition-colors hover:border-primary hover:text-gold"
+            >
+              {isEn ? 'Start Jan 4' : 'Am 4. Jan starten'}
+              <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+            </a>
+          </div>
+
+          <div className="mt-12 grid gap-px border bg-border md:grid-cols-3">
+            {timeline.map((step) => (
+              <div key={step.day} className="flex flex-col justify-between gap-6 bg-background p-6 sm:p-8">
+                <div>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="font-display text-4xl font-bold tracking-[-0.02em] text-foreground sm:text-5xl">
+                      {step.day}
+                    </span>
+                    <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-gold">
+                      {step.phase}
+                    </span>
+                  </div>
+
+                  {/* Minimal Progress Indicator */}
+                  <div className="mt-5 h-0.5 w-full bg-border">
+                    <div className={`h-full bg-primary ${step.progress}`} />
+                  </div>
+
+                  <h3 className="mt-6 text-xl font-extrabold tracking-tight">{step.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
       {/* ─── 3. MINIMALISTISCHER INTERAKTIVER 90-TAGE-KALENDER (#schedule) ─── */}
-      <section id="schedule" className="border-b bg-stone-surface py-14 sm:py-24">
+      <section id="schedule" className="border-b py-14 sm:py-24">
         <Reveal className="container-page">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
@@ -599,7 +695,7 @@ export function Challenge90() {
       </section>
 
       {/* ─── 3B. CLEAN SINGLE-TIER PRICING SECTION (#pricing) ─── */}
-      <section id="pricing" className="border-b py-14 sm:py-24">
+      <section id="pricing" className="border-b bg-stone-surface py-14 sm:py-24">
         <Reveal className="container-page">
           <div className="mx-auto max-w-5xl border border-t-2 border-t-primary bg-card">
             <div className="grid divide-y lg:grid-cols-12 lg:divide-x lg:divide-y-0">
