@@ -28,7 +28,6 @@ import { useUi } from '../copy'
 import { useTheme } from '../theme'
 import { useLocale } from '../locale'
 import { Button } from '@/components/ui/button'
-import { Separator } from '@/components/ui/separator'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { cn } from '@/lib/utils'
 import { pillarMeta, type Pillar } from './site/primitives'
@@ -268,54 +267,93 @@ function Footer() {
     { href: contact.youtube, label: 'YouTube', Icon: Youtube },
   ]
   return (
-    <footer className="border-t bg-muted/40">
-      <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="flex flex-col gap-3">
-          <Link to="/" className="text-3xl" aria-label="M³ Performance">
+    <footer className="border-t border-white/10 bg-neutral-950 text-white">
+      <div className="container-page grid gap-12 py-16 sm:py-20 lg:grid-cols-12">
+        {/* Brand & Direct Line */}
+        <div className="flex flex-col gap-5 lg:col-span-5">
+          <Link to="/" onClick={scrollToPageStart} className="w-fit text-3xl" aria-label="M³ Performance">
             <BrandMark />
           </Link>
-          <p className="max-w-xs text-sm text-muted-foreground">
-            {isEn ? 'Performance through health.' : 'Leistung beginnt mit Gesundheit.'}
+          <p className="max-w-sm text-sm leading-relaxed text-white/65">
+            {isEn
+              ? 'Performance through health. Metabolism, biomechanics, and mindset united in one sustainable system.'
+              : 'Leistung beginnt mit Gesundheit. Stoffwechsel, Biomechanik und Mindset vereint in einem tragfähigen System.'}
           </p>
-          <div className="flex gap-1">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-bold uppercase tracking-[0.16em]">
+            <a
+              href={`tel:+${contact.phone}`}
+              className="text-white/80 transition-colors hover:text-primary"
+            >
+              +49 176 99016640
+            </a>
+            <span className="text-white/25">·</span>
+            <a
+              href={contact.cal}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-primary transition-opacity hover:opacity-80"
+            >
+              {isEn ? 'Book Intro Call' : 'Vorgespräch buchen'}
+              <ArrowRight className="size-3.5" />
+            </a>
+          </div>
+        </div>
+
+        {/* Navigation Columns */}
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
+          <FooterCol title={isEn ? 'The System' : 'Das System'}>
+            {pillars.map((p) => (
+              <FooterLink key={p.key} to={pillarMeta[p.key].to}>
+                <span className="text-primary">{pillarMeta[p.key].sup}</span> {pillarMeta[p.key].name}
+              </FooterLink>
+            ))}
+          </FooterCol>
+          <FooterCol title={isEn ? 'Programs' : 'Angebote'}>
+            <FooterLink to="/buchen">{t.bookMichel}</FooterLink>
+            {services.map((s) => (
+              <FooterLink key={s.to} to={s.to}>
+                {s.label}
+              </FooterLink>
+            ))}
+          </FooterCol>
+          <FooterCol title={isEn ? 'Legal' : 'Rechtliches'}>
+            <FooterLink to="/impressum">{t.imprint}</FooterLink>
+            <FooterLink to="/datenschutz">{t.privacy}</FooterLink>
+            <FooterLink to="/sitemap">Sitemap</FooterLink>
+          </FooterCol>
+        </div>
+      </div>
+
+      {/* Bottom Legal & Social Bar */}
+      <div className="border-t border-white/10">
+        <div className="container-page flex flex-col items-start justify-between gap-4 py-6 sm:flex-row sm:items-center">
+          <p className="text-xs tracking-wide text-white/45">
+            © {new Date().getFullYear()} M³ Performance · Michél Meier
+          </p>
+          <div className="flex items-center gap-2">
             {social.map(({ href, label, Icon }) => (
-              <Button key={label} asChild variant="ghost" size="icon" aria-label={label}>
-                <a href={href} target="_blank" rel="noreferrer">
-                  <Icon className="size-5" />
-                </a>
-              </Button>
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={label}
+                className="flex size-9 items-center justify-center border border-white/15 text-white/70 transition-colors hover:border-primary hover:text-primary"
+              >
+                <Icon className="size-4" />
+              </a>
             ))}
           </div>
         </div>
-        <FooterCol title={isEn ? 'Pillars' : 'Säulen'}>
-          {pillars.map((p) => (
-            <FooterLink key={p.key} to={pillarMeta[p.key].to}>
-              <span className={pillarMeta[p.key].text}>{pillarMeta[p.key].sup}</span> {pillarMeta[p.key].name}
-            </FooterLink>
-          ))}
-        </FooterCol>
-        <FooterCol title="Services">
-          <FooterLink to="/buchen">{t.bookMichel}</FooterLink>
-          {services.map((s) => (
-            <FooterLink key={s.to} to={s.to}>{s.label}</FooterLink>
-          ))}
-        </FooterCol>
-        <FooterCol title={isEn ? 'Legal' : 'Rechtliches'}>
-          <FooterLink to="/impressum">{t.imprint}</FooterLink>
-          <FooterLink to="/datenschutz">{t.privacy}</FooterLink>
-          <FooterLink to="/sitemap">Sitemap</FooterLink>
-        </FooterCol>
       </div>
-      <Separator />
-      <div className="container-page py-6 text-xs text-muted-foreground">© {new Date().getFullYear()} M³ Performance · Michél Meier</div>
     </footer>
   )
 }
 
 function FooterCol({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-2">
-      <span className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">{title}</span>
+    <div className="flex flex-col gap-2.5">
+      <span className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.22em] text-white/45">{title}</span>
       {children}
     </div>
   )
@@ -323,7 +361,7 @@ function FooterCol({ title, children }: { title: string; children: ReactNode }) 
 
 function FooterLink({ to, children }: { to: string; children: ReactNode }) {
   return (
-    <Link to={to} onClick={scrollToPageStart} className="text-sm font-semibold transition-colors hover:text-primary">
+    <Link to={to} onClick={scrollToPageStart} className="text-sm font-medium text-white/75 transition-colors hover:text-white">
       {children}
     </Link>
   )
