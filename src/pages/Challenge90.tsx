@@ -616,6 +616,73 @@ export function Challenge90() {
 
           <div className="mt-10">
             <ChallengeConfigurator isEn={isEn} />
+
+            {/* Embedded Check-ins & Spielregeln (clean 2-column expandable drawer) */}
+            <div className="grid divide-y border-x border-b bg-background lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+              <Accordion type="single" collapsible>
+                <AccordionItem value="checkins" className="border-0">
+                  <AccordionTrigger className="px-6 py-4 text-left hover:text-gold hover:no-underline sm:px-8">
+                    <span className="flex flex-col items-start gap-0.5">
+                      <span className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-gold">
+                        {isEn ? 'WEEKLY CHECK-IN' : 'CHECK-INS: KURZ & HILFREICH'}
+                      </span>
+                      <span className="text-sm font-extrabold tracking-tight">
+                        {isEn ? 'Four lines. Voluntary & private.' : 'Vier Punkte. Freiwillig & privat.'}
+                      </span>
+                    </span>
+                  </AccordionTrigger>
+                  <AccordionContent className="border-t px-6 pb-6 pt-4 sm:px-8">
+                    <p className="mb-4 text-xs leading-relaxed text-muted-foreground">
+                      {isEn
+                        ? 'Weight, photos, and measurements stay private. For the group, three sentences are enough: what worked, what was tough, and what you test next week.'
+                        : 'Gewicht, Fotos und Umfänge bleiben privat. Für die Gruppe reicht: „Das lief gut / Das war schwierig / Das probiere ich nächste Woche.“'}
+                    </p>
+                    <div className="divide-y border-y">
+                      {checkins.map((c) => {
+                        const Icon = c.icon
+                        return (
+                          <div key={c.k} className="flex items-start gap-3 py-3">
+                            <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center border border-border text-gold">
+                              <Icon className="size-3.5" strokeWidth={1.6} />
+                            </span>
+                            <div>
+                              <div className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-foreground">{c.k}</div>
+                              <p className="mt-0.5 text-xs text-muted-foreground">{c.v}</p>
+                            </div>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+
+              <Accordion type="single" collapsible>
+                <AccordionItem value="rules" className="border-0">
+                  <AccordionTrigger className="px-6 py-4 text-left hover:text-gold hover:no-underline sm:px-8">
+                    <span className="flex flex-col items-start gap-0.5">
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.22em] text-gold">
+                        <ShieldCheck className="size-3.5" strokeWidth={1.75} />
+                        {isEn ? 'THE CODE' : 'SPIELREGELN'}
+                      </span>
+                      <span className="text-sm font-extrabold tracking-tight">
+                        {isEn ? '7 clear basics. No detox theater.' : '7 klare Basics. Kein Detox-Theater.'}
+                      </span>
+                    </span>
+                  </AccordionTrigger>
+                  <AccordionContent className="border-t px-6 pb-6 pt-4 sm:px-8">
+                    <ol className="divide-y border-y">
+                      {rules.map((rule, idx) => (
+                        <li key={rule} className="flex items-baseline gap-3 py-2.5">
+                          <span className="font-display text-xs font-bold text-gold">0{idx + 1}</span>
+                          <span className="text-xs font-medium leading-relaxed">{rule}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </div>
           </div>
         </Reveal>
       </section>
@@ -715,69 +782,9 @@ export function Challenge90() {
         </Reveal>
       </section>
 
-      {/* ─── 4. CHECK-INS & SPIELREGELN (SWISS EDITORIAL SPREAD) ─── */}
-      <section className="border-b py-14 sm:py-24">
-        <Reveal className="container-page grid items-start gap-12 lg:grid-cols-12 lg:gap-0">
-          {/* Left: Weekly Check-ins */}
-          <div className="flex flex-col gap-5 lg:col-span-5 lg:pr-12">
-            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold">
-              {isEn ? 'WEEKLY CHECK-IN' : 'CHECK-INS: KURZ & HILFREICH'}
-            </p>
-            <h2 className="font-display text-3xl font-bold uppercase tracking-[-0.01em] sm:text-4xl">
-              {isEn ? 'Four lines. Full clarity.' : 'Vier Punkte. Volle Klarheit.'}
-            </h2>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              {isEn
-                ? 'Weight, photos, and measurements stay voluntary and private. For the group, three sentences are enough: what worked, what was tough, and what you test next week.'
-                : 'Gewicht, Fotos und Umfänge sind freiwillig und bleiben privat. Für die Gruppe reicht: „Das lief gut / Das war schwierig / Das probiere ich nächste Woche.“'}
-            </p>
-            <div className="mt-2 divide-y border-y">
-              {checkins.map((c) => {
-                const Icon = c.icon
-                return (
-                  <div key={c.k} className="flex items-start gap-3.5 py-4">
-                    <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center border border-border text-gold">
-                      <Icon className="size-4" strokeWidth={1.6} />
-                    </span>
-                    <div>
-                      <div className="text-xs font-extrabold uppercase tracking-[0.18em] text-foreground">{c.k}</div>
-                      <p className="mt-1 text-sm text-muted-foreground">{c.v}</p>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-
-          {/* Right: Ground Rules */}
-          <div className="flex flex-col gap-5 lg:col-span-7 lg:border-l lg:pl-12">
-            <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-gold">
-              <ShieldCheck className="size-4" strokeWidth={1.75} />
-              {isEn ? 'THE CODE' : 'SPIELREGELN'}
-            </p>
-            <h2 className="font-display text-3xl font-bold uppercase tracking-[-0.01em] sm:text-4xl">
-              {isEn ? 'Clear basics. No detox theater.' : 'Klare Basics. Kein Detox-Theater.'}
-            </h2>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              {isEn
-                ? 'Food. Move. Repeat. Honest feedback, no punishment workouts, and no all-or-nothing mindset.'
-                : 'Food. Move. Repeat. Ehrliche Rückmeldungen, keine Straf-Workouts und kein Alles-oder-nichts-Denken.'}
-            </p>
-            <ol className="mt-2 divide-y border-y">
-              {rules.map((rule, idx) => (
-                <li key={rule} className="flex items-baseline gap-4 py-4">
-                  <span className="font-display text-sm font-bold text-gold">0{idx + 1}</span>
-                  <span className="text-sm font-medium">{rule}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* ─── 4B. BLOG / M³ JOURNAL MARKETING SECTION ─── */}
+      {/* ─── 4. BLOG / M³ JOURNAL MARKETING SECTION ─── */}
       {featuredPosts.length > 0 && (
-        <section className="border-b bg-stone-surface py-14 sm:py-24">
+        <section className="border-b py-14 sm:py-24">
           <Reveal className="container-page">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div className="max-w-2xl">
@@ -824,7 +831,7 @@ export function Challenge90() {
       )}
 
       {/* ─── 5. PRECISION FAQ ─── */}
-      <section className="py-14 sm:py-24">
+      <section className="bg-stone-surface py-14 sm:py-24">
         <Reveal className="container-page grid gap-12 lg:grid-cols-12">
           <div className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
             <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-gold">
