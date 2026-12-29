@@ -25,7 +25,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { Img } from '../components/Img'
-import { ChallengeCalendar } from '../components/ChallengeCalendar'
+import { ChallengeConfigurator } from '../components/ChallengeConfigurator'
 import { PaymentLogos } from '../components/PaymentLogos'
 import { useLocale } from '../locale'
 import { useContent } from '../useContent'
@@ -471,7 +471,7 @@ export function Challenge90() {
                     <ArrowRight className="size-3.5" />
                   </a>
                   <a href="#schedule" className="hover:text-white">
-                    {isEn ? 'Weekly Planner' : 'Wochenplan testen'}
+                    {isEn ? 'Build Your Plan' : 'Deinen Plan konfigurieren'}
                   </a>
                 </div>
               )}
@@ -583,7 +583,7 @@ export function Challenge90() {
               href="#schedule"
               className="group inline-flex w-fit shrink-0 items-center gap-2 border-b border-foreground pb-1 text-xs font-extrabold uppercase tracking-[0.18em] transition-colors hover:border-primary hover:text-gold"
             >
-              {isEn ? 'Plan Your Week' : 'Deine Woche planen'}
+              {isEn ? 'Build Your Blueprint' : 'Deinen Plan erstellen'}
               <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
             </a>
           </div>
@@ -661,22 +661,21 @@ export function Challenge90() {
         </Reveal>
       </section>
 
-      {/* ─── 3. MINIMALISTISCHER INTERAKTIVER 90-TAGE-KALENDER (#schedule) ─── */}
+      {/* ─── 3. PERSÖNLICHER 90-TAGE-BLUEPRINT KONFIGURATOR (#schedule) ─── */}
       <section id="schedule" className="border-b py-14 sm:py-24">
         <Reveal className="container-page">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-gold">
-                <Calendar className="size-4" strokeWidth={1.75} />
-                {isEn ? '90-DAY INTERACTIVE CALENDAR' : 'DEIN 90-TAGE-KALENDER'}
+              <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold">
+                {isEn ? 'PERSONAL BLUEPRINT · 10 SECONDS' : 'PERSÖNLICHER BLUEPRINT · IN 10 SEKUNDEN'}
               </p>
               <h2 className="font-display mt-3 text-balance text-3xl font-bold uppercase tracking-[-0.01em] sm:text-5xl">
-                {isEn ? 'Fit the 90 days into your week.' : 'Pass die 90 Tage an deinen Alltag an.'}
+                {isEn ? 'Configure your 90-day plan.' : 'Stell dir deinen 90-Tage-Plan zusammen.'}
               </h2>
               <p className="mt-3 text-sm text-muted-foreground sm:text-base">
                 {isEn
-                  ? 'Add workouts with +, drag them onto your days, and pick your exact time — then export your 90-day plan directly into your calendar.'
-                  : 'Füge Trainings mit + hinzu, ziehe sie auf deine Tage und wähle deine Uhrzeit — dann exportiere deinen 90-Tage-Plan direkt in deinen Kalender.'}
+                  ? 'Three quick choices — see your tailored 90-day focus, workout count, and structure immediately.'
+                  : 'Drei Klicks — und du siehst sofort deinen persönlichen 90-Tage-Fokus, deine Einheiten und deinen konkreten Einstieg.'}
               </p>
             </div>
             <a
@@ -689,7 +688,7 @@ export function Challenge90() {
           </div>
 
           <div className="mt-10">
-            <ChallengeCalendar isEn={isEn} />
+            <ChallengeConfigurator isEn={isEn} />
           </div>
         </Reveal>
       </section>
